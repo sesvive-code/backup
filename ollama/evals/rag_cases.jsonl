@@ -1,0 +1,7 @@
+{"id":"exact-java-method","query":"OrderService.createOrder","expected_paths":["OrderService.java"],"required_terms":["repository.save","orders.created"]}
+{"id":"python-method","query":"OrderProcessor.save_order","expected_paths":["sample.py"],"required_terms":["save_order"]}
+{"id":"order-flow","query":"Trace complete execution flow when an order is created from controller service repository and Kafka consumer","expected_paths":["OrderController.java","OrderService.java","OrderRepository.java","OrderConsumer.java"],"required_terms":["orders.created","repository"]}
+{"id":"parameter-document","query":"What contextual values does a parameter set provide for rating?","expected_paths":["tutorial.md"],"required_terms":["parameter set","contextual"]}
+{"id":"pdf-evidence","query":"Explain the Acme rating worksheet basis rule","expected_paths":["guide.pdf"],"required_terms":["basis","one"]}
+{"id":"kafka-topic","query":"Which code consumes orders.created Kafka messages?","expected_paths":["OrderConsumer.java"],"required_terms":["KafkaListener","orders.created"]}
+{"id":"missing-information","query":"What is the orbital launch fuel mixture for Neptune?","expected_paths":[],"required_terms":[]}

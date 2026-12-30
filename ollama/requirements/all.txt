@@ -1,0 +1,2 @@
+# Full FastAPI, RAG and connected-tool workspace.
+-r web.txt

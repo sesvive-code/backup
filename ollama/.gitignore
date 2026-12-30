@@ -1,0 +1,31 @@
+# Local environments and generated Python files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Credentials, tokens, local operator settings and runtime indexes
+/secrets/
+/data/indexes/
+/config/rag_config.json
+/config/rag_config.production.json
+.env
+.env.*
+
+# React dependencies and build output
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Evaluation reports
+evals/results/
+
+# Uploaded knowledge staging and generated general sources
+/data/uploads/
+/data/knowledge/*
+!/data/knowledge/.gitkeep
+
+# Local ratebook dashboard database and parser runtime state
+ratebook_dashboard/data/*.sqlite3
+ratebook_dashboard/data/*.sqlite3-shm
+ratebook_dashboard/data/*.sqlite3-wal

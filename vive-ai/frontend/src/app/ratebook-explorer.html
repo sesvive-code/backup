@@ -1,0 +1,203 @@
+<main class="ratebooks">
+  <div class="heading">
+    <h1>Ratebook Explorer</h1>
+    <p>Choose an edition, open a rate routine, and ask AI about any step.</p>
+  </div>
+  @if (!api.connected()) {
+    <p class="notice">Connect to the workspace API to browse indexed ratebooks.</p>
+  }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  <div class="ratebook-layout">
+    <section class="panel book-list" aria-label="Ratebooks">
+      <h2>Ratebooks</h2>
+      <form class="search" (ngSubmit)="findBooks()">
+        <input name="query" aria-label="Search ratebooks" placeholder="Name or code" [(ngModel)]="query">
+        <button type="submit" [disabled]="!api.connected() || busy()">Search</button>
+      </form>
+      @for (item of books(); track item.id) {
+        <button class="book" type="button" [class.active]="book()?.id === item.id"
+          [attr.aria-pressed]="book()?.id === item.id" (click)="openBook(item)">
+          <strong>{{ item.name || item.code }}</strong>
+          <small>{{ item.code }}</small>
+          <span class="book-meta">Edition {{ field(item, 'BookEdition') }} · {{ field(item, 'BookJurisdiction') }}</span>
+          <span class="book-meta">Effective {{ field(item, 'EffectiveDate') }}</span>
+        </button>
+      } @empty {
+        @if (api.connected() && !busy() && !error()) { <p class="muted">No indexed ratebooks match this search.</p> }
+      }
+      @if (bookOffset || books().length === size) {
+        <div class="pager">
+          <button type="button" [disabled]="!bookOffset || busy()" (click)="findBooks(bookOffset - size)">Previous</button>
+          <button type="button" [disabled]="books().length < size || busy()" (click)="findBooks(bookOffset + size)">Next</button>
+        </div>
+      }
+    </section>
+    <section class="panel book-workspace" [attr.aria-busy]="busy()">
+      @if (book(); as active) {
+        <div class="book-heading">
+          <h2>{{ active.name || active.code }}</h2>
+          <div class="book-meta">
+            <span>{{ active.code }}</span>
+            <span>Edition {{ field(active, 'BookEdition') }}</span>
+            <span>{{ field(active, 'Status') }}</span>
+          </div>
+        </div>
+        <div class="section-bar" role="group" aria-label="Ratebook sections">
+          @for (tab of sections; track tab) {
+            <button type="button" [class.active]="section() === tab" [attr.aria-pressed]="section() === tab"
+              (click)="openSection(tab)">{{ tab }}</button>
+          }
+        </div>
+        @if (busy()) { <p class="muted" role="status">Loading…</p> }
+        @if (section() === 'Overview') {
+          <h3>Edition details</h3>
+          <button type="button" class="explain" [disabled]="explanations()[active.id]?.pending" (click)="explain(active, false)">Explain this ratebook</button>
+          <ng-container [ngTemplateOutlet]="explanationPanel" [ngTemplateOutletContext]="{ $implicit: active.id }" />
+          <dl class="edition-summary">
+            <div><dt>Jurisdiction</dt><dd>{{ field(active, 'BookJurisdiction') }}</dd></div>
+            <div><dt>Policy line</dt><dd>{{ field(active, 'PolicyLine') }}</dd></div>
+            <div><dt>Effective date</dt><dd>{{ field(active, 'EffectiveDate') }}</dd></div>
+            <div><dt>Expiration date</dt><dd>{{ field(active, 'ExpirationDate') }}</dd></div>
+          </dl>
+          <details>
+            <summary>All edition properties</summary>
+            <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: active.data }" />
+          </details>
+          <ng-container [ngTemplateOutlet]="source" [ngTemplateOutletContext]="{ $implicit: active }" />
+        } @else {
+          <h3>{{ section() }}</h3>
+          @if (entries().length) {
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">{{ section() === 'Editions' ? 'Edition' : 'Name' }}</th><th scope="col">Code</th>
+                  @if (section() === 'Editions') {
+                    <th scope="col">Effective date</th><th scope="col">Status</th>
+                  }
+                </tr></thead>
+                <tbody>
+                  @for (item of entries(); track item.id) {
+                    <tr [class.active]="selected()?.id === item.id || (section() === 'Editions' && active.id === item.id)">
+                      <td><button type="button" (click)="section() === 'Editions' ? openBook(item) : openArtifact(item)">
+                        {{ section() === 'Editions' ? 'Edition ' + field(item, 'BookEdition') : item.name || item.code }}
+                      </button></td>
+                      <td>{{ item.code }}</td>
+                      @if (section() === 'Editions') {
+                        <td>{{ field(item, 'EffectiveDate') }}</td><td>{{ field(item, 'Status') }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else if (!busy() && !error()) { <p class="empty">No records on this page.</p> }
+          @if (sectionOffset || entries().length === size) {
+            <div class="pager">
+              <button type="button" [disabled]="!sectionOffset || busy()" (click)="openSection(section(), sectionOffset - size)">Previous</button>
+              <button type="button" [disabled]="entries().length < size || busy()" (click)="openSection(section(), sectionOffset + size)">Next</button>
+            </div>
+          }
+        }
+        @if (selected(); as item) {
+          <section class="artifact">
+            <h3>{{ item.name || item.code }}</h3>
+            <button type="button" class="explain" [disabled]="explanations()[item.id]?.pending" (click)="explain(item, false)">Explain with AI</button>
+            <ng-container [ngTemplateOutlet]="explanationPanel" [ngTemplateOutletContext]="{ $implicit: item.id }" />
+            <ng-container [ngTemplateOutlet]="source" [ngTemplateOutletContext]="{ $implicit: item }" />
+            @if (item.data) {
+              <details><summary>Properties</summary>
+                <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: item.data }" />
+              </details>
+            }
+            @if (section() === 'Rate Tables') {
+              <div class="table-scroll"><table>
+                <caption>Factor rows</caption>
+                <thead><tr><th scope="col">Source line</th>
+                  @for (column of factorColumns(); track column) { <th scope="col">{{column}}</th> }
+                </tr></thead>
+                <tbody>@for (row of children(); track row.id) {
+                  <tr><td>{{display(row.location?.['line'])}}</td>
+                    @for (column of factorColumns(); track column) { <td>{{field(row, column)}}</td> }
+                  </tr>
+                } @empty { <tr><td>No factor rows on this page.</td></tr> }</tbody>
+              </table></div>
+            }
+            @if (section() === 'Rate Routines' || section() === 'Parameters') {
+            <h4>{{section() === 'Rate Routines' ? 'Calculation steps' : 'Parameters'}}</h4>
+            @for (step of children(); track step.id) {
+              <div class="child">
+                <div class="step-heading">
+                  <strong>{{section() === 'Rate Routines' ? 'Step ' + (step.ordinal ?? childOffset + $index + 1) + ' · ' : ''}}{{step.name || step.code}}</strong>
+                  <button type="button" class="explain" [disabled]="explanations()[step.id]?.pending"
+                    (click)="explain(step, section() === 'Rate Routines')">Explain with AI</button>
+                </div>
+                <ng-container [ngTemplateOutlet]="explanationPanel" [ngTemplateOutletContext]="{ $implicit: step.id }" />
+                <details><summary>{{section() === 'Rate Routines' ? 'Step details' : 'Properties'}}</summary>
+                  <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: step.data }" />
+                  <ng-container [ngTemplateOutlet]="source" [ngTemplateOutletContext]="{ $implicit: step }" />
+                </details>
+              </div>
+            } @empty {
+              @if (!busy()) { <p class="muted">No calculation steps on this page.</p> }
+            }
+            }
+            @if ((section() === 'Rate Routines' || section() === 'Rate Tables') && (childOffset || children().length === size)) {
+              <div class="pager">
+                <button type="button" [disabled]="!childOffset || busy()" (click)="changeChildPage(childOffset - size)">Previous</button>
+                <button type="button" [disabled]="children().length < size || busy()" (click)="changeChildPage(childOffset + size)">Next</button>
+              </div>
+            }
+          </section>
+        }
+      } @else {
+        <h2>Edition details</h2>
+        <p class="empty">{{ busy() ? 'Loading indexed ratebooks…' : 'Select a ratebook to open its edition and rating rules.' }}</p>
+      }
+    </section>
+  </div>
+</main>
+
+<ng-template #explanationPanel let-id>
+  @if (explanations()[id]; as explanation) {
+    <div class="explanation" aria-live="polite">
+      @if (explanation.pending) { <p>Preparing a source-based explanation…</p> }
+      @if (explanation.error) { <p role="alert">{{explanation.error}}</p> }
+      @if (explanation.answer) {
+        <p class="answer">{{explanation.answer}}</p>
+        @for (citation of explanation.citations ?? []; track $index) {
+          <details><summary>{{citation['path']}} · Source {{citation['source_id']}}</summary>
+            <p class="answer">{{citation['excerpt']}}</p>
+          </details>
+        }
+      }
+    </div>
+  }
+</ng-template>
+
+<ng-template #source let-item>
+  @if (item.path) {
+    <details class="source"><summary>Source reference</summary>
+      <p>{{ item.path }}</p>
+      <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: item.location }" />
+    </details>
+  }
+</ng-template>
+
+<ng-template #value let-data>
+  @if (array(data); as items) {
+    @if (items.length) {
+      <ol class="property-list">
+        @for (entry of items; track $index) {
+          <li><ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: entry }" /></li>
+        }
+      </ol>
+    } @else { <span class="muted">None</span> }
+  } @else if (object(data)) {
+    <dl class="properties">
+      @for (pair of fields(data); track pair[0]) {
+        <div><dt>{{ label(pair[0]) }}</dt><dd>
+          <ng-container [ngTemplateOutlet]="value" [ngTemplateOutletContext]="{ $implicit: pair[1] }" />
+        </dd></div>
+      }
+    </dl>
+  } @else { {{ display(data) }} }
+</ng-template>

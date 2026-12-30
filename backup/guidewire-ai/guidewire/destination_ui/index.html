@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rate Book Destination</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/destination.js"></script>
+</head>
+<body class="destination">
+  <nav class="topbar" aria-label="Application">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">RB</span> Rate Book Destination</span>
+    <a href="{{SYNC_BROWSER_URL}}">Open Rate Book Sync</a>
+  </nav>
+  <main>
+    <header class="dashboard-header">
+      <div><h1>Destination dashboard</h1><p>Monitor received Rate Books and download their XML exports.</p></div>
+      <div class="feed-state" id="feed-state" data-state="checking" role="status">Connecting</div>
+    </header>
+
+    <section class="metrics" aria-label="Destination overview">
+      <div class="metric"><span>Received Rate Books</span><strong id="total">—</strong></div>
+      <div class="metric"><span>Jurisdictions</span><strong id="jurisdictions">—</strong></div>
+      <div class="metric metric-latest"><span>Latest sync</span><strong id="latest-book">—</strong><time id="latest-time"></time></div>
+    </section>
+
+    <section class="library breakdown" aria-labelledby="breakdown-title">
+      <div class="library-header"><h2 id="breakdown-title">Books by jurisdiction</h2></div>
+      <ul id="jurisdiction-breakdown" class="breakdown-list"></ul>
+      <p class="empty" id="breakdown-empty" hidden>No books have been received yet.</p>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-header">
+        <div><h2 id="library-title">Received Rate Books</h2><p id="status" role="status">Loading destination inventory…</p></div>
+        <div class="controls">
+          <label>Search books<input id="filter" type="search" placeholder="Name, edition, or product"></label>
+          <label>Jurisdiction<select id="jurisdiction-filter"><option value="">All jurisdictions</option></select></label>
+          <label>Status<select id="status-filter"><option value="">All statuses</option></select></label>
+          <button type="button" id="refresh">Refresh now</button>
+          <button type="button" id="unsync-all" disabled>Unsync all</button>
+        </div>
+      </div>
+      <p class="action-status" id="action-status" role="status"></p>
+      <div class="table-box">
+        <table><thead><tr><th scope="col">Rate Book</th><th scope="col">Edition</th><th scope="col">Product</th><th scope="col">Jurisdiction</th><th scope="col">Status</th><th scope="col">Last synced (UTC)</th><th scope="col">Actions</th></tr></thead><tbody id="books"></tbody></table>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+  <dialog id="book-insights" aria-labelledby="insights-title">
+    <header class="insights-header">
+      <h2 id="insights-title">Rate Book Intelligence</h2>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </header>
+    <p id="insights-state" role="status"></p>
+    <div id="insights-content"></div>
+  </dialog>
+</body>
+</html>

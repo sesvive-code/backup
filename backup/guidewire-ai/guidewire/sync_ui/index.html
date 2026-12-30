@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rate Book Sync</title><link rel="stylesheet" href="/ratebook-sync/style.css"><script type="module" src="/ratebook-sync/sync.js"></script></head>
+<body>
+<main>
+  <nav><a href="/">Guidewire workspace</a><a id="destination" hidden>Rate Book Destination</a></nav>
+  <header><h1>Rate Book Sync</h1><p>Send selected Rate Books to the destination in order. Each result appears as the destination responds.</p></header>
+  <section aria-label="Sync controls">
+    <div class="controls"><label>Filter Rate Books<input id="filter" type="search" placeholder="Name, edition, or jurisdiction"></label><button id="all" type="button" disabled>Sync visible books</button></div>
+    <p id="status" role="status">Loading indexed Rate Books…</p>
+    <progress id="progress" max="1" value="0" aria-label="Batch progress" hidden></progress>
+  </section>
+  <section class="table-box" aria-label="Indexed Rate Books">
+    <table><thead><tr><th scope="col">Rate Book</th><th scope="col">Edition</th><th scope="col">Jurisdiction</th><th scope="col">Sync status</th><th scope="col">Action</th></tr></thead><tbody id="books"></tbody></table>
+  </section>
+</main>
+</body>
+</html>

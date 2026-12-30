@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RateBookExport version="1">
+  <RateBook public-id="sample-book">
+    <BookName>Sample Auto Rating</BookName>
+    <BookEdition>1.0</BookEdition>
+    <BookJurisdiction>CA</BookJurisdiction>
+    <EffectiveDate>2025-01-01</EffectiveDate>
+    <ExpirationDate>2025-12-31</ExpirationDate>
+    <PolicyLine>PersonalAuto</PolicyLine>
+    <Status>Approved</Status>
+    <RateTables>
+      <RateTable public-id="table-ref-1">
+        <Definition public-id="table-def-1"/>
+      </RateTable>
+    </RateTables>
+    <RateBookCalcRoutines>
+      <RateBookCalcRoutine><CalcRoutineDefinition public-id="routine-ref-1"/></RateBookCalcRoutine>
+    </RateBookCalcRoutines>
+  </RateBook>
+  <RateTableDefinition public-id="table-def-1">
+    <TableCode>BASE_AUTO</TableCode>
+    <TableName>Base Auto Rate</TableName>
+    <TableDesc>Base factor by territory.</TableDesc>
+    <Factors>
+      <RateTableColumn public-id="col-factor">
+        <ColumnName>BaseFactor</ColumnName><ColumnType>decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName><SortOrder>2</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <Parameters>
+      <RateTableColumn public-id="col-territory">
+        <ColumnName>Territory</ColumnName><ColumnType>string</ColumnType>
+        <PhysicalColumnName>str1</PhysicalColumnName><SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Parameters>
+    <MatchOps><RateTableMatchOp><DisplayText>Exact territory</DisplayText></RateTableMatchOp></MatchOps>
+  </RateTableDefinition>
+  <DefaultRateFactorRow public-id="row-1">
+    <RateTable public-id="table-ref-1"/><str1>001</str1><dec1>1.15</dec1>
+  </DefaultRateFactorRow>
+  <CalcRoutineDefinition public-id="routine-ref-1">
+    <Code>BASE_PREMIUM</Code><Name>Base premium calculation</Name>
+    <Steps>
+      <CalcStepDefinition>
+        <SortOrder>1</SortOrder><StepType>Assignment</StepType><StoreLocation>Premium.Base</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder><OperandType>RateTable</OperandType><TableCode>BASE_AUTO</TableCode>
+            <ReturnFactorColumns><RateTableColumn><ColumnName>BaseFactor</ColumnName></RateTableColumn></ReturnFactorColumns>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+    </Steps>
+  </CalcRoutineDefinition>
+</RateBookExport>

@@ -1,0 +1,2 @@
+-r requirements-index.txt
+streamlit>=1.56,<2

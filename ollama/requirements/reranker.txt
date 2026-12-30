@@ -1,0 +1,2 @@
+# Optional: install only when using an already downloaded local reranker model.
+sentence-transformers>=3,<6

@@ -1,0 +1,339 @@
+<main>
+  @if (key() === 'dashboard') {
+    <section class="hero">
+      <div>
+        <span class="hero-label"><span class="signal"></span> PolicyCenter workspace</span>
+        <h1>Rating Intelligence</h1>
+        <p>Explore Guidewire rating logic, trace dependencies, and validate changes with evidence from your source files.</p>
+        <div class="actions"><a mat-button class="hero-button" routerLink="/agent">Open AI Workspace</a>
+        <a mat-button class="hero-secondary" routerLink="/ratebooks">Explore ratebooks</a></div>
+      </div>
+      <div class="motif" aria-hidden="true"><i></i><i></i><i></i><i></i><span>◆</span></div>
+    </section>
+  } @else {
+    <div class="heading"><h1>{{knowledge ? 'Knowledge & Settings' : comparing ? 'Compare & Impact' : page().title}}</h1><p>{{descriptions[key()]}}</p></div>
+  }
+  @if (knowledge) {
+    <div class="actions context-controls" role="group" aria-label="Knowledge and settings sections">
+      @for (tab of settingsPanels; track tab.key) {
+        <button mat-button [class.primary]="key() === tab.key" [class.secondary]="key() !== tab.key" (click)="panel.set(tab.key)">{{tab.title}}</button>
+      }
+    </div>
+  }
+  @if (comparing) {
+    <div class="actions context-controls" role="group" aria-label="Analysis mode">
+      <button mat-button class="secondary" (click)="panel.set('comparison')">Compare editions</button>
+      <button mat-button class="secondary" (click)="panel.set('impact')">Analyze impact</button>
+    </div>
+  }
+  @if (key() === 'migration') {
+    <p class="notice"><strong>Analyze · Validate · Review · Approve · Sync · Verify</strong>
+      <span>Target is a locally verified export snapshot. Approval requires a separate approver session.</span></p>
+  }
+
+  @if (!api.connected()) {
+    <div class="notice"><strong>Connect to your workspace</strong><span>Use the access token configured in the local backend to load Guidewire data.</span></div>
+  }
+  @if (error()) { <div class="error" role="alert">{{error()}}</div> }
+  @if (busy()) { <mat-progress-bar mode="indeterminate" /> }
+
+  @switch (key()) {
+    @case ('dashboard') {
+      <div class="section-heading"><h2>Source inventory</h2><a mat-button routerLink="/ingestion">Manage indexes</a></div>
+      <div class="metrics">
+        @for (metric of metrics; track metric.key) {
+          <a class="panel metric" [routerLink]="['/',metric.link]">
+            <span class="metric-icon" aria-hidden="true">{{metric.icon}}</span>
+            <span class="metric-count">{{dashboard() ? ((dashboard()!.counts[metric.key] ?? 0) | number) : '—'}}</span>
+            <span class="metric-label">{{metric.name}}</span>
+          </a>
+        }
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel block">
+          <h2>Index readiness</h2>
+          <p class="muted">Availability of retrieval strategies</p>
+          @if (dashboard(); as board) {
+            @for (index of board.indexes; track index.name) {
+              <div class="status-row"><span>{{index.name === 'raptor' ? 'RAPTOR' : (index.name | titlecase)}}</span><span class="status" [attr.data-state]="index.state">{{index.state.replaceAll('_',' ') | titlecase}}</span></div>
+            }
+          } @else {<p class="empty">Index status will appear once the API is connected.</p>}
+        </section>
+        <section class="panel block">
+          <h2>Recent activity</h2>
+          <p class="muted">Ingestion and agent executions</p>
+          @for (job of dashboard()?.jobs ?? []; track job.id) {
+            <div class="status-row"><span>{{job.kind | titlecase}} #{{job.id}}</span><span class="status" [attr.data-state]="job.status">{{job.status | titlecase}}</span></div>
+          } @empty {<p class="empty">No recent job activity is available.</p>}
+        </section>
+      </div>
+      @if (dashboard(); as board) {
+        @if ((board.counts['ratebook'] ?? 0) + (board.counts['table'] ?? 0) + (board.counts['routine'] ?? 0) + (board.counts['symbol'] ?? 0) > 0) {
+          <section class="panel block"><h2>Indexed artifacts</h2><div class="chart"><canvas #chartHost aria-label="Counts by artifact type"></canvas></div></section>
+        }
+      }
+    }
+    @case ('agent') {
+      <form class="panel block" (ngSubmit)="begin('/agent/execute', {query:question}, true)">
+        <label for="question">Your question</label>
+        <textarea id="question" name="question" [(ngModel)]="question" required maxlength="2000" rows="5" placeholder="How does this rate routine use a base factor?"></textarea>
+        <button mat-button class="primary" [disabled]="busy() || !api.connected() || !question.trim()">Run analysis</button>
+      </form>
+    }
+    @case ('ingestion') {
+      <section class="panel block">
+        <h2>Source directories</h2>
+        @for (source of sources(); track source.scope) {
+          <div class="status-row"><span><strong>{{source.scope | titlecase}}</strong><br><span class="muted">{{source.path}}</span>
+            <br><small>{{source.files | number}} tracked · {{source.duplicates | number}} duplicate contents · {{source.failed | number}} failed</small></span>
+            <span class="status" [attr.data-state]="source.available ? 'READY' : 'FAILED'">{{source.available ? 'Available' : 'Unavailable'}}</span></div>
+        }
+        <form class="fields" (ngSubmit)="begin('/ingestion/start',{scopes:[scope],include:include})">
+          <label>Source<select name="scope" [(ngModel)]="scope"><option value="ratebooks">Ratebooks</option><option value="code">PolicyCenter code</option><option value="documents">Rating documents</option></select></label>
+          <label>Include pattern<input name="include" [(ngModel)]="include" maxlength="300"></label>
+          <button mat-button type="button" class="secondary" [disabled]="busy() || !api.connected()" (click)="post('/ingestion/scan',{scopes:[scope],include:include})">Scan</button>
+          <button mat-button class="primary" [disabled]="busy() || !api.connected()">Start ingestion</button>
+        </form>
+      </section>
+      <section class="panel block">
+        <h2>Retrieval indexes</h2>
+        @for (index of indexes(); track index.name) {
+          <div class="status-row"><strong>{{index.name | titlecase}}</strong><div class="actions"><span class="status" [attr.data-state]="index.state">{{index.state.replaceAll('_',' ') | titlecase}}</span>
+          @if (['semantic','graph','raptor'].includes(index.name)) {
+            <button mat-button class="secondary" [disabled]="busy()" (click)="begin('/index/'+index.name+'/reindex',{})">Reindex</button>
+          }</div></div>
+        }
+      </section>
+    }
+    @case ('indexing') {
+      <section class="panel block">
+        <h2>Index readiness</h2>
+        @for (index of indexes(); track index.name) {
+          <div class="status-row"><strong>{{index.name | titlecase}}</strong>
+            <span class="status" [attr.data-state]="index.state">{{index.state.replaceAll('_',' ') | titlecase}}</span>
+            @if (['semantic','graph','raptor'].includes(index.name)) {
+              <button mat-button class="secondary" [disabled]="busy()" (click)="begin('/index/'+index.name+'/reindex',{})">Refresh</button>
+            }
+          </div>
+        }
+      </section>
+    }
+    @case ('settings') {
+      <button mat-button class="secondary" [disabled]="busy() || !api.connected()" (click)="load()">Run diagnostics</button>
+      <button mat-button class="secondary" [disabled]="busy() || !api.connected()" (click)="show('/system/models')">Installed models</button>
+    }
+    @case ('evaluation') {
+      <form class="panel block fields" (ngSubmit)="benchmark()">
+        <label>Search query<input name="question" [(ngModel)]="question" required></label>
+        <label>Expected source IDs<input name="expected" [(ngModel)]="expected" placeholder="21, 42" required></label>
+        <button mat-button class="primary" [disabled]="busy() || !api.connected()">Run evaluation</button>
+        <button mat-button type="button" class="secondary" (click)="load()" [disabled]="!api.connected()">Refresh results</button>
+      </form>
+    }
+  }
+
+  @if (key() === 'ingestion' || key() === 'indexing' || key() === 'history') {
+    <section class="panel block"><div class="section-heading"><h2>{{key()==='history' ? 'Executions' : 'Job history'}}</h2>
+      <button mat-button class="secondary" [disabled]="!api.connected()" (click)="load()">Refresh</button></div>
+      @for (job of jobs(); track job.id) {
+        <button class="list-entry" type="button" (click)="follow(job,key()==='history')"><strong>{{job.kind | titlecase}} #{{job.id}}</strong><span class="status" [attr.data-state]="job.status">{{job.status | titlecase}}</span></button>
+      } @empty {<p class="empty">No jobs are available.</p>}
+    </section>
+  }
+
+  @if (activeJob(); as job) {
+    <section class="panel block"><div class="section-heading"><h2>Job #{{job.id}}</h2><span class="status" [attr.data-state]="job.status">{{job.status | titlecase}}</span></div>
+    <p>{{job.done}} completed @if (job.total !== null && job.total !== undefined) { of {{job.total}} }</p>
+    @if (['queued','running'].includes(job.status)) {
+      <button mat-button class="secondary" (click)="post((job.kind === 'agent' ? '/agent/executions/' : '/ingestion/jobs/')+job.id+'/cancel',{})">Cancel</button>
+    } @else if (job.kind !== 'agent' && job.status !== 'completed') {
+      <button mat-button class="secondary" (click)="begin('/ingestion/jobs/'+job.id+'/retry',{})">Retry</button>
+    }</section>
+  }
+
+  @if (page().kind || key()==='hierarchy' || key()==='evaluation') {
+    <div class="explorer">
+      <section class="panel block catalog">
+        <h2>{{key()==='evaluation' ? 'Saved evaluations' : key()==='hierarchy' ? 'Published trees' : 'Indexed artifacts'}}</h2>
+        @if (page().kind) {
+          <form class="search" (ngSubmit)="loadCatalog()"><input name="filter" aria-label="Filter artifacts" [(ngModel)]="query" placeholder="Filter by name, code, or path"><button mat-button class="secondary" [disabled]="!api.connected()">Find</button></form>
+        }
+        @if (key()==='graph' || key()==='impact') {
+          <label>Artifact type<select [(ngModel)]="catalogKind" (ngModelChange)="loadCatalog()">
+            <option value="">Code symbols</option><option value="ratebook">Ratebooks</option>
+            <option value="table">Tables</option><option value="routine">Routines</option>
+          </select></label>
+        }
+        @if (key()==='documents') {
+          <div class="actions">
+            <button mat-button class="secondary" [disabled]="!query.trim() || !api.connected()" (click)="post('/search/keyword',{query:query,scope:'documents'})">Search text</button>
+            <button mat-button class="secondary" [disabled]="!query.trim() || !api.connected()" (click)="post('/search/semantic',{query:query,scope:'documents'})">Semantic search</button>
+          </div>
+        }
+        @for (entry of catalog(); track entry.id) {
+          <button type="button" class="list-entry" [class.selected]="selected()?.id === entry.id" (click)="choose(entry)">
+            <span><strong>{{entry.name || entry.path || ('Result #' + entry.id)}}</strong>
+              @if (entry.code) {<small>{{entry.code}} @if (entry.data?.['BookEdition']) { · Edition {{entry.data?.['BookEdition']}} }</small>}
+            </span>
+          </button>
+        } @empty {<p class="empty">No matching indexed records.</p>}
+        @if (page().kind) {
+          <div class="actions"><button mat-button class="secondary" [disabled]="offset===0 || busy()" (click)="loadCatalog(offset-25)">Previous</button>
+          <button mat-button class="secondary" [disabled]="catalog().length<25 || busy()" (click)="loadCatalog(offset+25)">Next</button></div>
+        }
+      </section>
+      <section class="panel block detail">
+        <h2>{{selected()?.name || 'Details'}}</h2>
+        @if (selected(); as entry) {
+          <div class="actions">
+            @switch (key()) {
+              @case ('ratebooks') {
+                @for (part of ['editions','tables','routines','parameters','coverages']; track part) {
+                  <button mat-button class="secondary" (click)="show('/ratebooks/'+entry.id+'/'+part)">{{part | titlecase}}</button>
+                }
+              }
+              @case ('tables') {<button mat-button class="secondary" (click)="factorRows()">Factor rows</button>}
+              @case ('routines') {<button mat-button class="secondary" (click)="show('/rate-routines/'+entry.id+'/steps')">Ordered steps</button>}
+              @case ('code') {
+                <button mat-button class="secondary" (click)="trace(false)">Dependencies</button>
+                <button mat-button class="secondary" (click)="trace(true)">References</button>
+              }
+              @case ('graph') {
+                <button mat-button class="secondary" (click)="trace(false)">Dependencies</button>
+                <button mat-button class="secondary" (click)="trace(true)">Reverse dependencies</button>
+              }
+              @case ('hierarchy') {
+                <button mat-button class="secondary" (click)="show('/raptor/nodes/'+entry.id+'/children')">Children</button>
+                <button mat-button class="secondary" (click)="show('/raptor/nodes/'+entry.id+'/sources')">Original sources</button>
+              }
+              @case ('migration') {
+                <button mat-button class="secondary" (click)="post('/ratebooks/validate',{id:entry.id})">Validate</button>
+                <button mat-button class="primary" (click)="post('/migration/plan',{id:entry.id})">Create plan</button>
+              }
+              @case ('tests') {<button mat-button class="primary" (click)="post('/tests/generate',{id:entry.id})">Generate scenarios</button>}
+            }
+          </div>
+          @if (key()==='comparison') {
+            <form class="fields" (ngSubmit)="post('/ratebooks/compare',{left:entry.id,right:secondaryId})">
+              <label>Comparison edition<select name="secondary" [(ngModel)]="secondaryId" required><option [ngValue]="null">Select ratebook</option>
+              @for (candidate of catalog(); track candidate.id) {
+                @if (candidate.id!==entry.id) {<option [ngValue]="candidate.id">{{candidate.name}} · Edition {{candidate.data?.['BookEdition']}}</option>}
+              }</select></label>
+              <button mat-button class="primary" [disabled]="!secondaryId || busy()">Compare editions</button>
+              <button mat-button type="button" class="secondary" [disabled]="!secondaryId || busy()"
+                (click)="begin('/agent/execute',{query:'Compare these editions and validate the exports.',compare_editions:[entry.id,secondaryId]},true)">Analyze with AI</button>
+            </form>
+          }
+          @if (key()==='tables') {
+            <form class="fields" (ngSubmit)="exact()">
+              @for (column of lookupColumns(); track column) {
+                <label>{{column}}<input [name]="column" [(ngModel)]="lookupValues[column]" required></label>
+              }
+              <button mat-button class="primary" [disabled]="busy()">Look up factor</button>
+            </form>
+          }
+          @if (key()==='tests' && scenarioDraft) {
+            <label>Scenario JSON<textarea rows="12" [(ngModel)]="scenarioDraft"></textarea></label>
+            <button mat-button class="secondary" (click)="exportScenarios()">Export JSON</button>
+          }
+        } @else {<p class="empty">Select a record to inspect its source and related data.</p>}
+        @if (key()==='migration') {
+          <div class="actions">
+            <button mat-button class="secondary" [disabled]="!api.connected()" (click)="show('/migration/jobs')">Saved plans</button>
+            @if (data(output())['fingerprint']) {
+              <button mat-button class="secondary" [disabled]="busy()" (click)="openMigrationPreview($any(data(output())['id']))">Review proposed export</button>
+              @switch (data(output())['status']) {
+                @case ('planned') { <button mat-button class="primary" (click)="migrationAction('dry-run')">Prepare dry run</button> }
+                @case ('previewed') {
+                  <button mat-button class="primary" (click)="migrationAction('approve')">Approve export</button>
+                  <button mat-button class="secondary" (click)="migrationAction('reject')">Reject</button>
+                }
+                @case ('approved') { <button mat-button class="primary" (click)="migrationAction('execute')">Sync and verify snapshot</button> }
+                @case ('verified') { <span class="status" data-state="READY">Snapshot verified</span> }
+              }
+            }
+          </div>
+          @if (preview(); as review) {
+            @if (review.id === data(output())['id']) {
+              <section class="block">
+                <h3>Proposed export records</h3>
+                @for (record of review.items; track record.position) {
+                  <details><summary>{{record.artifact.kind}} · {{record.artifact.name || record.artifact.code}}</summary>
+                    <pre>{{record.artifact.data | json}}</pre>
+                  </details>
+                } @empty { <p class="empty">No records on this page.</p> }
+                <div class="actions">
+                  <button mat-button class="secondary" [disabled]="!review.offset || busy()" (click)="openMigrationPreview(review.id, review.offset - 25)">Previous</button>
+                  <button mat-button class="secondary" [disabled]="review.items.length < 25 || busy()" (click)="openMigrationPreview(review.id, review.offset + 25)">Next</button>
+                </div>
+              </section>
+            }
+          }
+        }
+        @if (graphData(); as graph) {
+          <div class="graph" #graphHost aria-label="Dependency graph"></div>
+          @if (graph.truncated) {<p class="notice">The graph reached its configured traversal limit.</p>}
+        }
+        @if (output(); as value) {
+          @if (comparing && key() === 'comparison') {
+            @if (data(value)['answer']; as answer) { <p class="answer">{{answer}}</p> }
+            @if (comparisonRows(value); as changes) {
+              @if (changes.length) {
+                <div class="table-scroll"><table><caption>Edition differences</caption>
+                  <thead><tr><th scope="col">Record type</th><th scope="col">Identifier</th><th scope="col">Change</th></tr></thead>
+                  <tbody>@for (change of changes; track $index) {
+                    <tr><td>{{change['kind']}}</td><td>{{change['code']}}</td><td>{{change['change']}}</td></tr>
+                  }</tbody>
+                </table></div>
+              }
+            }
+          }
+          @if (rowOffset() !== null) {
+            <div class="table-scroll">
+              <table>
+                <caption>Exported factor rows</caption>
+                <thead><tr><th scope="col">Source line</th>@for (field of rowFields(); track field) {<th scope="col">{{field}}</th>}</tr></thead>
+                <tbody>
+                  @for (row of records(value); track row.id) {
+                    <tr><td>{{row.location?.['line'] ?? '—'}}</td>
+                      @for (field of rowFields(); track field) {<td>{{row.data?.[field] ?? '—'}}</td>}
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="actions">
+              <button mat-button class="secondary" [disabled]="!rowOffset() || busy()" (click)="factorRows((rowOffset() ?? 0)-25)">Previous rows</button>
+              <button mat-button class="secondary" [disabled]="records(value).length<25 || busy()" (click)="factorRows((rowOffset() ?? 0)+25)">Next rows</button>
+            </div>
+          }
+          @if (key()==='ratebooks' || key()==='hierarchy') {
+            @for (result of records(value); track $index) {
+              @if (result.id && (result.name || result.kind || key()==='hierarchy')) {
+                <button class="list-entry" (click)="key()==='hierarchy' ? choose(result) : show('/entities/'+result.id)">
+                  {{result.name || result.code || ('Summary #' + result.id)}}
+                </button>
+              }
+            }
+          }
+          @if (key()==='migration' && $any(value).length) {
+            @for (plan of $any(value); track plan.id) {
+              <button class="list-entry" (click)="show('/migration/jobs/'+plan.id)">Plan #{{plan.id}} · {{plan.status}}</button>
+            }
+          }
+          <details [open]="!comparing && key()!=='migration' && rowOffset() === null"><summary>Result details</summary><pre>{{value | json}}</pre></details>
+        }
+      </section>
+    </div>
+  } @else if (output(); as value) {
+    <section class="panel block">
+      <h2>{{key()==='agent' || key()==='history' ? 'Execution result' : 'Results'}}</h2>
+      @if (data(value)['answer']; as answer) {<p class="answer">{{answer}}</p>}
+      @for (citation of $any(data(value)['source_citations'] ?? []); track citation.source_id) {
+        <details class="citation"><summary>[{{citation.source_id}}] {{citation.path}} @if(citation.location.page){ · Page {{citation.location.page}} } @if(citation.location.line){ · Line {{citation.location.line}} }</summary>
+          <pre>{{citation.excerpt}}</pre></details>
+      }
+      <details [open]="!data(value)['answer']"><summary>Execution details</summary><pre>{{value | json}}</pre></details>
+    </section>
+  }
+</main>

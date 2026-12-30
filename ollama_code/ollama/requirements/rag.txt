@@ -1,0 +1,7 @@
+# Versions verified by the RAG integration suite. Re-evaluate before upgrading.
+chromadb==1.5.9
+ollama==0.6.3
+psycopg2-binary==2.9.13
+PyMuPDF==2.1
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5

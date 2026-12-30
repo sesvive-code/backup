@@ -1,0 +1,2 @@
+from ratebook_dashboard.views import render_dependency_map
+render_dependency_map()

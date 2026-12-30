@@ -1,0 +1,17 @@
+*{box-sizing:border-box} body{margin:0;background:#edf3f5;color:#162c38;font:1rem/1.55 'Segoe UI',system-ui,sans-serif}
+.layout{min-height:100vh;display:grid;grid-template-columns:17rem minmax(0,1fr)} aside{background:#102f3b;color:#edf8fa;padding:1.4rem;min-width:0}
+header{display:grid;margin-bottom:1.25rem} header strong{font-size:1.25rem} header span,aside small{color:#b8d9dd}
+nav,.index,.worker,label{display:grid;gap:.35rem} nav{margin-bottom:1.5rem} button,input,select,textarea{font:inherit}
+button{cursor:pointer;border-radius:.45rem;border:1px solid #9dbac1;padding:.45rem .7rem;background:#fff;color:#123442} button:disabled{cursor:default;opacity:.55}
+nav button{text-align:left} button.active,button.primary{background:#0f666c;color:white;border-color:#0f666c} :focus-visible{outline:3px solid #3baaa4;outline-offset:2px}
+.index h2{margin:0} .worker{border-top:1px solid #48737b;padding:.7rem 0} .worker ul{padding-left:1rem;overflow-wrap:anywhere}
+main{padding:clamp(1rem,4vw,3rem);max-width:85rem;width:100%;min-width:0} h1{margin:0 0 1.1rem;font-size:clamp(1.8rem,4vw,2.7rem)} h2{margin:0 0 .45rem;font-size:1.14rem}
+.card{background:#fff;border:1px solid #c9dce0;border-radius:.75rem;padding:1rem;margin-bottom:1rem;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;align-items:start}
+label{margin:.35rem 0 .75rem;font-weight:600} input,textarea,select{width:100%;min-width:0;border:1px solid #a4bec5;border-radius:.4rem;padding:.45rem .6rem;background:#fff;color:#162c38}
+.files{padding:0;list-style:none;max-height:55vh;overflow:auto} .files li{margin:.25rem 0;overflow-wrap:anywhere} .files button{width:100%;text-align:left;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:34rem;overflow:auto;font:.875rem/1.5 ui-monospace,monospace}
+.answer{font:inherit}.actions{display:flex;gap:.6rem;flex-wrap:wrap}.alert,.notice{padding:.65rem;background:#ffe4d6;border-radius:.4rem}.notice{background:#d8eef9}
+.badge{display:inline-block;background:#e6ecef;padding:.16rem .55rem;border-radius:.35rem}.badge[data-status=GROUNDED]{background:#c9edd6}.badge[data-status=PARTIAL]{background:#fff0b6}.badge[data-status=UNVERIFIED]{background:#ffdec5}.badge[data-status=GENERAL_KNOWLEDGE]{background:#d6ebff}
+details{margin:.4rem 0} summary{cursor:pointer;overflow-wrap:anywhere} dl{display:grid;grid-template-columns:8rem 1fr} dd{margin:0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}

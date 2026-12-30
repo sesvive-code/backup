@@ -1,0 +1,28 @@
+.chat-layout { display: grid; grid-template-columns: minmax(155px, 230px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.conversation-list, .chat { min-width: 0; padding: clamp(14px, 2vw, 26px); }
+.conversation-list h2 { margin-top: 20px; }
+.conversation { width: 100%; text-align: left; overflow-wrap: anywhere; margin: 4px 0; }
+.conversation.active { background: #eaf0ff; }
+.welcome { text-align: center; padding: 25px 10px 12px; }
+.welcome h2 { color: #032a82; font-size: clamp(1.45rem, 3vw, 2.4rem); max-width: 620px; margin: 14px auto; line-height: 1.2; }
+.assistant-mark { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: #e2f7fa; color: #0050d0; font-size: 1.6rem; }
+button { border: 1px solid #c6d5ef; border-radius: 8px; padding: 8px 12px; color: #032a82; background: #fff; cursor: pointer; }
+button:hover { background: #edf3ff; }
+.suggestions { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 13px 0 22px; }
+.composer { padding: 15px; border: 1px solid #c6d5ef; border-radius: 13px; background: #f7f9ff; }
+.composer textarea { margin-top: 6px; }
+.composer select { margin: 5px 0 11px; }
+.composer-actions, .answer-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.composer-actions { justify-content: space-between; }
+.composer-actions a { color: #0050d0; }
+.composer button { background: #f7941d; color: #202b42; font-weight: 750; border-color: transparent; }
+.new-chat { background: #032a82; color: #fff; }
+.new-chat:hover { background: #0050d0; }
+.turn { margin-bottom: 19px; }
+.question { margin: 4px 0 4px auto; width: fit-content; max-width: 90%; background: #e7edff; color: #032a82; border-radius: 12px; padding: 10px 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.turn-context { text-align: right; color: var(--muted); font-size: .85rem; margin: 5px 0; }
+.answer-card { margin-top: 9px; border: 1px solid #dbe5f6; border-left: 3px solid #00a0b0; border-radius: 10px; padding: 13px; }
+.answer-card h3, .answer-card h4 { color: #032a82; margin: 0 0 8px; }
+.citation { overflow-wrap: anywhere; }
+.progress { color: #0050d0; }
+@media (max-width: 800px) { .chat-layout { grid-template-columns: 1fr; } }

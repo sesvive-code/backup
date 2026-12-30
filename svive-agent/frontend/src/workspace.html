@@ -1,0 +1,208 @@
+<div class="layout">
+  <aside>
+    <div class="brand"><span aria-hidden="true">▤</span> Rating workspace</div>
+    <nav aria-label="Workspace">
+      <button [class.selected]="view() === 'documents'" (click)="view.set('documents')">Browse documents</button>
+      <button [class.selected]="view() === 'chat'" (click)="view.set('chat')">Chat</button>
+    </nav>
+    <section class="index-card" aria-label="Index status">
+      @if (index(); as counts) {
+        @if (counts.healthy) {
+          <h2>Indexed: {{ counts.total_chunks }} chunks from {{ counts.total_files }} files</h2>
+          <p>Last updated {{ updatedAt(counts.last_indexed_at) }}</p>
+          <p>Ratebooks · {{ counts.per_folder_counts['ratebooks'].chunks }} chunks / {{ counts.per_folder_counts['ratebooks'].files }} files</p>
+          <p>Rating documents · {{ counts.per_folder_counts['rating_docs'].chunks }} chunks / {{ counts.per_folder_counts['rating_docs'].files }} files</p>
+        } @else { <p>Index schema unavailable.</p> }
+      }
+      @if (indexError()) { <p role="alert">{{ indexError() }}</p> }
+    </section>
+
+    <label>Folder
+        <select [ngModel]="folder" (ngModelChange)="folder = $event; loadFiles()">
+        <option value="ratebooks">Ratebooks</option>
+        <option value="rating_docs">Rating documents</option>
+        <option value="">All folders</option>
+      </select>
+    </label>
+
+    <label>Answer mode
+      <select [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+        <option value="STRICT">Strict (documents only)</option>
+        <option value="GENERAL">General knowledge</option>
+      </select>
+    </label>
+
+    @if (view() === 'chat') {
+      <label>Ollama model
+        <select [(ngModel)]="model" [disabled]="!health()?.models?.length">
+          <option value="" disabled>No local models detected</option>
+          @for (name of health()?.models ?? []; track name) { <option [value]="name">{{ name }}</option> }
+        </select>
+      </label>
+      <details>
+        <summary>Retrieval settings</summary>
+        <label>Top-k ({{ topK }}) <input type="range" min="1" max="20" [(ngModel)]="topK"></label>
+        <label>Max tool rounds ({{ maxRounds }})
+          <input type="range" min="1" [max]="health()?.round_limit ?? 6" [(ngModel)]="maxRounds">
+        </label>
+        <label class="checkbox"><input type="checkbox" [(ngModel)]="showTrace"> Show tool trace</label>
+      </details>
+      <section class="history">
+        <button class="wide" [disabled]="sending() || openingChat()" (click)="newChat()">New chat</button>
+        @if (historyError()) { <p class="notice">{{ historyError() }}</p> }
+        @for (chat of chats(); track chat.id) {
+          <button class="wide" [class.selected]="chat.id === chatId()" [disabled]="sending() || openingChat()"
+            (click)="openChat(chat.id)">{{ chat.title }}</button>
+        }
+      </section>
+    }
+
+    <section class="connections">
+      <h2>Local connections</h2>
+      @if (health(); as services) {
+        <ul>
+          <li><span [class.online]="services.postgres"></span>PostgreSQL <small>{{ services.postgres ? 'Connected' : 'Unavailable' }}</small></li>
+          <li><span [class.online]="services.ollama"></span>Ollama <small>{{ services.ollama ? 'Connected' : 'Unavailable' }}</small></li>
+          <li><span [class.online]="services.mcp"></span>MCP server <small>{{ services.mcp ? 'Connected' : 'Unavailable' }}</small></li>
+        </ul>
+      }
+      @if (connectionError()) { <p class="notice" role="alert">{{ connectionError() }}</p> }
+      <button class="wide" (click)="refresh(); loadFiles(); refreshIndex()">Refresh connections</button>
+    </section>
+    @for (worker of indexFolders; track worker.key) {
+      <button class="wide" [disabled]="workerBusy(worker.key)" (click)="reindex(worker.key)">Re-index {{ worker.label }}</button>
+      @if (indexJobs()[worker.key]; as job) {
+        <p class="notice" role="status">{{ job.status }}</p>
+        @if (job.lines.length) {
+          <details><summary>{{ worker.label }} output</summary><pre>{{ job.lines.join('\n') }}</pre></details>
+        }
+      }
+    }
+  </aside>
+
+  <main>
+    @if (mode() === 'GENERAL') { <p class="alert general-notice">Answers may not come from your documents.</p> }
+    @if (index()?.total_chunks === 0) {
+      <p class="alert no-index" role="alert">No documents indexed. Run indexing first.</p>
+    }
+    @if (workerBusy('ratebooks') || workerBusy('rating_docs')) {
+      <div class="alert" role="status">Indexing in progress, answers may be incomplete
+        @for (worker of indexFolders; track worker.key) {
+          @if (workerBusy(worker.key)) {
+            <label>{{ worker.label }} <progress></progress></label>
+          }
+        }
+      </div>
+    }
+    @if (index()?.last_run_failed) {
+      <div class="alert">
+        Last indexing run had failures. <a href="#failed-files">View failed files</a>
+        <div id="failed-files">
+          <ul>@for (file of index()?.failed_files; track file) { <li>{{ file }}</li> }</ul>
+          @if (!index()?.failed_files?.length) { <p>No file list was saved for this run.</p> }
+        </div>
+      </div>
+    }
+    @if (view() === 'documents') {
+      <header>
+        <h1>{{ folder === 'ratebooks' ? 'Ratebook index' : folder === 'rating_docs' ? 'Rating documents' : 'Document index' }}</h1>
+        <p>Browse indexed files and their stored excerpts.</p>
+      </header>
+      @if (documentError()) { <p class="alert" role="alert">{{ documentError() }}</p> }
+      @if (loadingFiles()) {
+        <p role="status">Loading indexed files…</p>
+      } @else if (files().length) {
+        <div class="documents">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Indexed files <small>{{ files().length }}</small></h2>
+              <input type="search" aria-label="Filter files" placeholder="Filter files" [ngModel]="filter()" (ngModelChange)="filter.set($event)">
+            </div>
+            <div class="file-list">
+              @for (item of visibleFiles; track item.path) {
+                <button [class.selected]="item.path === file()?.path" (click)="selectFile(item)">
+                  <strong>{{ item.path.split('/').pop() }}</strong>
+                  <small>{{ item.path }} · {{ item.chunks }} chunks</small>
+                </button>
+              } @empty { <p class="panel-heading">No files match this filter.</p> }
+            </div>
+          </section>
+          @if (file(); as selected) {
+            <section class="panel">
+              <div class="panel-heading">
+                <h2>{{ selected.path.split('/').pop() }}</h2>
+                <p>{{ selected.chunks }} indexed chunks</p>
+              </div>
+              @if (loadingChunks()) { <p class="panel-heading" role="status">Loading excerpts…</p> }
+              @for (chunk of chunks(); track $index) {
+                <details class="excerpt" [open]="$first">
+                  <summary>{{ chunk.location || 'Excerpt ' + ($index + 1) }}</summary>
+                  <source-preview [source]="chunk" />
+                </details>
+              } @empty {
+                @if (!loadingChunks() && !documentError()) { <p class="panel-heading">No indexed text to preview.</p> }
+              }
+              @if (page() > 1 || hasNext()) {
+                <div class="pager">
+                  <button [disabled]="page() === 1 || loadingChunks()" (click)="selectFile(selected, page() - 1)">Previous</button>
+                  <span>Page {{ page() }}</span>
+                  <button [disabled]="!hasNext() || loadingChunks()" (click)="selectFile(selected, page() + 1)">Next</button>
+                </div>
+              }
+            </section>
+          }
+        </div>
+      } @else if (!documentError()) {
+        <p class="alert">No documents are indexed for this folder.</p>
+      }
+    } @else {
+      <header><h1>Insurance rating assistant</h1><p>Ask about rating rules, factors, and ratebooks.</p></header>
+      @if (chatError()) { <p class="alert" role="alert">{{ chatError() }}</p> }
+      @if (openingChat()) { <p role="status">Loading conversation…</p> }
+      @for (turn of turns(); track turn.id) {
+        <article class="turn" [attr.data-status]="statusOf(turn)">
+          <h2>{{ turn.question }}</h2>
+          <span class="badge" [attr.data-status]="statusOf(turn)">{{ statusLabels[statusOf(turn)] }}</span>
+          <pre class="answer" [class.alert]="turn.result.failed">{{ turn.result.answer }}</pre>
+          @for (warning of turn.result.warnings ?? []; track warning) { <p class="alert">{{ warning }}</p> }
+          @if (turn.result.untraceable_values?.length) {
+            <p class="alert">Untraceable values: {{ turn.result.untraceable_values?.join(', ') }}</p>
+          }
+          @if (statusOf(turn) === 'NOT_FOUND') {
+            <p>Searched: {{ turn.result.searched?.join(' · ') || 'No search queries were run.' }}</p>
+            <p>Rephrase your question, remove the folder filter, or check that the file was indexed.</p>
+            <button (click)="view.set('documents')">Browse documents</button>
+          }
+          @for (source of turn.result.sources; track $index) {
+            <details class="excerpt">
+              <summary>{{ source.path || source.file }} · {{ source.location }}</summary>
+              <source-preview [source]="source" />
+            </details>
+          }
+          @if (showTrace && turn.result.tool_calls.length) {
+            <details class="excerpt"><summary>Tool trace</summary><pre>{{ format(turn.result.tool_calls) }}</pre></details>
+          }
+          <div class="actions">
+            <button (click)="copy(turn.result.answer)">Copy answer</button>
+            @if (turn.saved) {
+              <button [attr.aria-pressed]="turn.vote === 1" (click)="vote(turn, 1)">Helpful</button>
+              <button [attr.aria-pressed]="turn.vote === -1" (click)="vote(turn, -1)">Unhelpful</button>
+            } @else { <small>Chat turn was not saved.</small> }
+          </div>
+        </article>
+      }
+      @if (sending()) {
+        <article class="turn">
+          <h2>{{ activeQuestion() }}</h2>
+          <p role="status">{{ status() }}</p>
+        </article>
+      }
+      <form class="composer" (ngSubmit)="send()">
+        <label for="question">Question</label>
+        <textarea id="question" name="question" [(ngModel)]="question" maxlength="4000" rows="3"
+          [disabled]="sending() || openingChat() || !model || !index()?.total_chunks"></textarea>
+        <button class="primary" [disabled]="sending() || openingChat() || !model || !index()?.total_chunks || !question.trim()">Send</button>
+      </form>
+    }
+  </main>
+</div>

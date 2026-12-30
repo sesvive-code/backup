@@ -1,0 +1,35 @@
+.ratebook-layout { display: grid; grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.book-list, .book-workspace { padding: 19px; min-width: 0; }
+.book-heading h2 { font-size: clamp(1.3rem, 2.5vw, 2rem); margin: 0 0 8px; overflow-wrap: anywhere; }
+.book-workspace > .table-scroll { max-height: 19rem; }
+.book-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .875rem; }
+.book-meta span + span { border-left: 1px solid var(--line); padding-left: 14px; }
+button { border: 1px solid #b8cdd3; border-radius: 7px; background: white; color: #204b5a; padding: 7px 10px; cursor: pointer; }
+button:hover, button.active { background: #e5f4ee; border-color: #749d91; color: #164c3e; }
+button:disabled { cursor: default; }
+.book { display: grid; width: 100%; gap: 4px; padding: 11px 9px; text-align: left; border: 1px solid transparent; border-bottom-color: var(--line); overflow-wrap: anywhere; }
+.book small { color: var(--muted); }
+.section-bar, .pager { display: flex; flex-wrap: wrap; gap: 6px; }
+.section-bar { border-bottom: 1px solid var(--line); padding: 15px 0 12px; }
+.pager { margin-top: 12px; }
+.edition-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; }
+.edition-summary div, .artifact, .lookup-result { border: 1px solid var(--line); border-radius: 9px; padding: 12px; }
+.edition-summary div, tr.active { background: #f0f8f5; }
+dt { color: var(--muted); font-weight: 650; }
+dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.properties { margin: 6px 0; }
+.properties > div { display: grid; grid-template-columns: minmax(110px, .45fr) minmax(0, 1fr); gap: 9px; padding: 6px 0; border-bottom: 1px solid #edf2f3; }
+.properties dd { margin: 0; }
+.property-list { margin: 0; padding-left: 1.3rem; }
+.artifact { margin-top: 20px; }
+.artifact h3 { margin-top: 0; }
+.child { padding: 8px; border-bottom: 1px solid var(--line); }
+.source { overflow-wrap: anywhere; color: var(--muted); }
+.step-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px; }
+.explain { background: #032a82; border-color: #032a82; color: white; }
+.explain:hover { background: #0050d0; color: white; }
+.explanation { border-left: 3px solid #00a0b0; padding: 2px 12px; margin: 10px 0; background: #f2fbfc; overflow-wrap: anywhere; }
+@media(max-width: 800px) {
+  .ratebook-layout { grid-template-columns: 1fr; }
+  .book-list { max-height: 20rem; overflow-y: auto; }
+}

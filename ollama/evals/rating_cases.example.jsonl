@@ -1,0 +1,4 @@
+{"id":"pa-constants","query":"PARatingCommonConstants routine mappings","expected_paths":["rating_code/PARatingCommonConstants.gs"],"required_terms":["PARatingCommonConstants"]}
+{"id":"coverage-wrapper","query":"PACoverageWrapper cost data coverage rating","expected_paths":["rating_code/PACoverageWrapper.gs"],"required_terms":["PACoverageWrapper"]}
+{"id":"collision-routine","query":"Collision_PC_RR calculation routine","expected_paths":["ratebooks/PA+CW+Ratebook+-+1.xml"],"required_terms":["Collision_PC_RR"]}
+{"id":"missing-information","query":"orbital launch fuel mixture Neptune spaceship","expected_paths":[],"required_terms":[]}

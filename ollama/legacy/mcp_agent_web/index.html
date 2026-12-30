@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Chat with your local MCP engineering agent."><title>Sesvive · Agent desk</title><style>
+:root{--paper:#f2f7fc;--sheet:#ffffff;--ink:#172d4d;--muted:#526780;--line:#d4e1ef;--brand-blue:#0047bb;--dark:#0b2347;--mint:#00bbd4;--error:#a63c20;--gold:#ffd4b8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:15px}*{box-sizing:border-box}body{margin:0}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff6500;outline-offset:4px}button{transition:background .16s,transform .16s}button:active:not(:disabled){transform:translateY(1px)}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100dvh}.library{background:var(--dark);color:#edf5ff;padding:36px 24px;display:flex;flex-direction:column;gap:28px;min-width:0}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:650;letter-spacing:.025em}.brand-icon{display:grid;place-items:center;width:31px;height:35px;border:1px solid #77bddb;border-radius:2px;color:var(--mint);font:20px Georgia,serif}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.17em;font-weight:700}.library-title{display:flex;align-items:center;justify-content:space-between;color:#bed8f5;margin-bottom:20px}.file-count{color:#adc6e5;font:11px ui-monospace,SFMono-Regular,Consolas,monospace}.book{border-top:1px solid #29476c;padding:22px 0 20px}.book-title{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-bottom:10px;font-family:Georgia,serif;font-size:21px;font-weight:400}.book-status{padding:4px 7px;border:1px solid #a56335;color:#ffd4b8;font-size:9px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.07em;text-transform:uppercase}.book-status.active{border-color:#009bb5;color:#74e2ef}.book-name{color:#dceafd;font-size:12px;line-height:1.6}.book-stats{display:flex;gap:16px;margin:14px 0 12px;color:#adc6e5;font-size:11px}.book-stats strong{color:#ffffff;font-weight:500;margin-right:3px}.file-name{font:10px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b2cbea;overflow-wrap:anywhere}.book-date{color:#adc6e5;font-size:10px;margin-top:8px}.library-foot{margin-top:auto;padding-top:24px;border-top:1px solid #29476c;color:#adc6e5;font-size:11px;line-height:1.8}.privacy-dot{width:6px;height:6px;background:#00bbd4;display:inline-block;border-radius:50%;margin-right:7px}.main{min-width:0;display:flex;flex-direction:column;min-height:100dvh}.topbar{height:91px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 44px;border-bottom:1px solid var(--line);flex-shrink:0}.top-title{font-size:14px;font-weight:600}.top-sub{font-size:11px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:7px}.status-light{width:5px;height:5px;border-radius:50%;background:#0086a5}.status-light.warning{background:#e85800}.plain-button{border:1px solid #bdcfe3;color:var(--ink);background:transparent;padding:9px 12px;border-radius:3px;font-size:11px}.plain-button:hover:not(:disabled){background:#e3eefb}.menu-button{display:none}.workspace{width:100%;max-width:1010px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 44px}.welcome{padding:64px 0 42px;max-width:730px}.welcome .eyebrow{color:#0054b9;display:flex;align-items:center;gap:10px}.welcome .eyebrow:before{content:"";display:block;width:27px;height:1px;background:#00a4c2}h1{font:400 clamp(32px,3.2vw,46px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:20px 0 16px;max-width:600px}.welcome-description{color:var(--muted);font-size:13px;line-height:1.85;max-width:520px;margin:0}.examples{margin-top:35px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);max-width:680px}.example{display:flex;align-items:center;justify-content:space-between;gap:12px;border:none;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:#245082;padding:16px 2px;font-size:12px;line-height:1.5}.example:hover{color:#003e9f;background:#e6f1fb}.example-index{font:10px ui-monospace,SFMono-Regular,Consolas,monospace;color:#607792;margin-right:12px}.example-arrow{color:#0066be;font-size:18px}.conversation{padding:30px 0 15px;display:flex;flex-direction:column;gap:28px}.message{animation:arrive .2s ease-out}.message-label{font-size:10px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#4e6786}.message-label:before{content:"";width:15px;height:15px;border-radius:2px;background:#d5e8f8}.message.user .message-label:before{background:#0047bb}.message-body{font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{background:#e6f0fd;padding:19px 22px;border-left:2px solid #008ebd}.message.assistant{padding:4px 0 12px}.message.assistant .message-body{color:#233d5b}.sources{margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}.source-label{font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#345d88;background:#e6f2fc;padding:4px 7px;border:1px solid #c9e0f4;border-radius:2px;overflow-wrap:anywhere;max-width:100%}.context{margin-top:17px;border:1px solid var(--line);background:#f7faff;border-radius:3px}.context summary{padding:12px 14px;color:#315b87;font-size:11px;cursor:pointer}.context pre{border-top:1px solid var(--line);margin:0;padding:16px;max-height:350px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#304f70}.notice{padding:12px 15px;border:1px solid #efbf9d;background:#fff3e9;color:#8a4417;font-size:12px;line-height:1.6;margin-bottom:16px;border-radius:3px}.error{border-color:#edc4b6;background:#fff0eb;color:var(--error)}.busy{color:#526d8b;font-size:12px;display:flex;align-items:center;gap:10px;padding:6px 0 15px}.busy-indicator{width:12px;height:12px;border:1.5px solid #b8d7ef;border-top-color:#0047bb;border-radius:50%;animation:spin .8s linear infinite}.composer-area{margin-top:auto;padding:24px 0 22px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 16px)}.composer{background:var(--sheet);border:1px solid #a8c4e3;border-radius:5px;box-shadow:0 5px 18px #002b6b0a;padding:14px 14px 11px}.composer:focus-within{border-color:#0054bf;box-shadow:0 0 0 2px #0054bf14}.composer label{display:block;font-size:10px;font-weight:600;color:#2c5686;margin-bottom:9px;letter-spacing:.02em}textarea{border:0;resize:vertical;min-height:55px;max-height:180px;width:100%;background:transparent;color:var(--ink);font-size:13px;line-height:1.65;padding:0}textarea::placeholder{color:#64788e}textarea:focus-visible{outline:none}.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.composer-hint{font-size:10px;color:#5e7187}.send{display:flex;align-items:center;gap:13px;border:0;background:var(--brand-blue);color:#ffffff;font-size:11px;padding:11px 16px;border-radius:3px}.send:hover:not(:disabled){background:#00358d}.send span{font-size:16px}.footnote{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:9px;color:#536d89;line-height:1.6}.library-error{color:#ffd4b8;font-size:12px;line-height:1.7}.library-error button{margin-top:12px;border-color:#86b0db;color:#eaf3ff}.library-error button:hover{background:#1a416f}.top-actions{display:flex;gap:8px}a{color:inherit}.hidden,[hidden]{display:none!important}@keyframes spin{to{transform:rotate(360deg)}}@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(min-width:1400px){.workspace{padding:0 60px}.topbar{margin:0 60px}}@media(max-width:1050px){.layout{grid-template-columns:250px minmax(0,1fr)}.library{padding:30px 20px}.workspace{padding:0 28px}.topbar{margin:0 28px}.welcome{padding-top:48px}.composer-hint{max-width:190px;line-height:1.6}}@media(max-width:720px){.layout{display:flex;flex-direction:column}.library{padding:17px 22px;gap:0}.brand{font-size:12px}.brand-icon{width:26px;height:29px;font-size:17px}.library-top{display:flex;justify-content:space-between;align-items:center}.menu-button{display:block;border:1px solid #6e96c2;background:transparent;color:#eaf3ff;padding:7px 10px;border-radius:3px;font-size:11px}.library-content{display:none}.library-content.open{display:block;margin-top:25px}.library-foot{display:none}.library-title{margin-bottom:10px}.book{padding:17px 0}.main{min-height:calc(100dvh - 63px)}.topbar{height:77px;margin:0 22px}.workspace{padding:0 22px}.welcome{padding:37px 0 24px}.welcome-description{font-size:12px}h1{font-size:35px;max-width:340px}.examples{margin-top:26px}.example{font-size:11px;padding:14px 2px}.example-index{margin-right:8px}.conversation{gap:23px;padding-top:24px}.message.user{padding:15px 16px}.message-body{font-size:13px}.composer-area{padding-top:18px;padding-bottom:17px}.composer-hint{display:none}.composer-bottom{justify-content:flex-end}.footnote{font-size:8px}.top-sub{font-size:10px}.plain-button{font-size:10px;padding:8px 9px}.source-label{font-size:9px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.routine-code{margin:16px 0;border:1px solid var(--line);background:var(--sheet);padding:16px;min-width:0}.routine-code h3{font-size:14px;margin:0 0 8px}.routine-code pre{font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;max-height:550px;background:#eaf2fb;padding:14px}.routine-code summary{cursor:pointer;font-size:12px}.routine-code .plain-button{margin-top:8px}
+/* Company identity: original logo, framed on white for clear reproduction. */
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%}
+.brand-logo{width:100%;max-width:242px;padding:12px 10px;background:#fff;border-radius:4px;border-bottom:3px solid #00bbd4}
+.logo-window{position:relative;width:100%;aspect-ratio:4.05;overflow:hidden}
+.logo-window img{position:absolute;width:100%;height:auto;left:0;top:-80%;display:block}
+.brand-label{font-size:11px;letter-spacing:.18em;color:#c8def7;display:flex;align-items:center;gap:9px}
+.brand-label:before{content:"";width:5px;height:5px;background:#ff6500;border-radius:50%}
+@media(max-width:720px){.brand{width:178px;gap:9px}.brand-logo{padding:8px}.brand-label{font-size:9px;letter-spacing:.15em}.library-top{gap:18px}.main{min-height:calc(100dvh - 112px)}}
+.domain{padding:15px 0;border-top:1px solid #29476c}.domain h2{font-size:13px;font-weight:600;margin:0 0 6px;color:#edf5ff}.domain p{font-size:11px;line-height:1.7;color:#adc6e5;margin:0}.tool-list{margin-top:20px}.tool-list summary{font-size:11px;color:#bed8f5;cursor:pointer}.tool-list pre{font:10px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#bed8f5}.tools-note{font-size:10px;line-height:1.7;color:#adc6e5}.tool-event{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.tool-event h3{font-size:11px;margin:0 14px 8px;color:#315b87}.tool-event pre{max-height:320px}.context .tool-event:first-of-type{border-top:0}.status-refresh{color:#deedff;border-color:#6e96c2;margin-top:14px}.status-refresh:hover:not(:disabled){background:#1a416f}.top-sub{max-width:560px;line-height:1.6}.topbar{height:auto;min-height:91px;padding:18px 0}.message-body{tab-size:2}.footnote span:first-child{max-width:80%}@media(max-width:720px){.topbar{min-height:90px;align-items:flex-start}.top-actions{flex-shrink:0}.footnote span:first-child{max-width:74%}}</style></head><body>
+<div class="layout">
+<aside class="library" aria-label="Agent tools and capabilities">
+ <div class="library-top"><div class="brand"><div class="brand-logo"><div class="logo-window"><img src="/assets/company-logo.png" alt="Sesvive Technologies" width="1536" height="1024"></div></div><span class="brand-label">AGENT DESK</span></div><button class="menu-button" id="library-toggle" aria-controls="library-content" aria-expanded="false">View tools</button></div>
+ <div class="library-content" id="library-content"><div class="library-title"><span class="eyebrow">Your workspace</span><span class="file-count" id="tool-count">—</span></div>
+  <section class="domain"><h2>Ratebooks</h2><p>Factors, routines, Excel exports and edition comparisons.</p></section>
+  <section class="domain"><h2>Code &amp; database</h2><p>Find application source and ask questions about connected database records.</p></section>
+  <section class="domain"><h2>Gmail &amp; Teams</h2><p>Find messages and ask for actions with a destination and the content to send.</p></section>
+  <p class="tools-note">These are the agent’s supported domains. Tool availability depends on your local MCP configuration.</p>
+  <details class="tool-list"><summary id="tools-summary">Tool inventory</summary><pre id="tools-list">Loading tool configuration…</pre></details>
+  <button class="plain-button status-refresh" id="refresh-status" type="button">Refresh status</button>
+ </div>
+ <div class="library-foot"><span class="privacy-dot"></span> Powered by your local agent<br>Conversation context is held by this server.<br>New conversation clears this session.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="top-title">Engineering assistant</div><div class="top-sub"><span class="status-light warning" id="status-light"></span><span id="connection-status">Loading agent configuration…</span></div></div><div class="top-actions"><button class="plain-button" id="clear" type="button">New conversation</button></div></header>
+ <div class="workspace">
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title"><div class="eyebrow">One conversation. Your tools.</div><h1 id="welcome-title">Ask your agent.<br>Explore the answer.</h1><p class="welcome-description">Work across your code, database, messages and ratebooks. Your agent calls the tools it needs, and you can inspect the returned results behind each answer.</p>
+  <div class="examples" aria-label="Example questions">
+   <button class="example" type="button" data-question="Show the code for Underinsured_Motorist_Property_Damage_Limit_PC_RR"><span><span class="example-index">01</span>Find a rate routine’s code</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+   <button class="example" type="button" data-question="How many active students are in the database?"><span><span class="example-index">02</span>How many active students are in the database?</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+   <button class="example" type="button" data-question="Find the code that handles student registration"><span><span class="example-index">03</span>Find the student registration code</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+   <button class="example" type="button" data-question="What can you help me with using your connected tools?"><span><span class="example-index">04</span>What can this agent help me with?</span><span class="example-arrow" aria-hidden="true">↗</span></button>
+  </div></section>
+  <div id="status-warning" hidden class="notice" role="status"></div>
+  <section class="conversation" id="conversation" aria-label="Agent conversation" aria-live="polite" aria-relevant="additions"></section>
+  <div class="busy" id="busy" role="status" hidden><span class="busy-indicator" aria-hidden="true"></span>Agent working · Tool calls may take a few minutes…</div>
+  <div id="request-error" class="notice error" role="alert" hidden></div>
+  <div class="composer-area"><form class="composer" id="question-form"><label for="question">Ask your agent</label><textarea id="question" name="question" maxlength="4000" rows="2" placeholder="Ask about code, data, messages or a ratebook routine…" required></textarea><div class="composer-bottom"><span class="composer-hint">Enter to ask · Shift + Enter for a new line</span><button class="send" id="send" type="submit">Ask agent <span aria-hidden="true">↑</span></button></div></form><footer class="footnote"><span>Answers use your local MCP agent · Inspect tool results for source details.</span><span id="model-label">Ollama</span></footer></div>
+ </div>
+</main></div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const state = {conversationId: null, busy: false};
+const question = byId('question');
+function make(tag, className, text) {
+ const element = document.createElement(tag);
+ if(className) element.className = className;
+ if(text !== undefined) element.textContent = text;
+ return element;
+}
+function setBusy(value) {
+ state.busy = value;
+ byId('busy').hidden = !value;
+ byId('send').disabled = value;
+ byId('clear').disabled = value;
+ question.readOnly = value;
+ document.querySelectorAll('.example').forEach(button => button.disabled = value);
+ byId('question-form').setAttribute('aria-busy', String(value));
+}
+function addMessage(role, content) {
+ const article = make('article', 'message ' + role);
+ article.append(make('div', 'message-label', role === 'user' ? 'Your question' : 'Agent answer'));
+ article.append(make('div', 'message-body', content));
+ byId('conversation').append(article);
+ return article;
+}
+function textValue(value) { return typeof value === 'string' ? value : JSON.stringify(value ?? null, null, 2); }
+function addEvents(article, events) {
+ if(!Array.isArray(events) || !events.length) return;
+ const details = make('details', 'context');
+ details.append(make('summary', '', 'View ' + events.length + ' tool call' + (events.length === 1 ? '' : 's')));
+ events.forEach((event, index) => {
+  const item = make('section', 'tool-event');
+  item.append(make('h3', '', String(index + 1).padStart(2, '0') + ' · ' + (event.tool || 'Tool')));
+  item.append(make('pre', '', 'Arguments\n' + textValue(event.arguments) + '\n\nResult\n' + textValue(event.result)));
+  details.append(item);
+ });
+ article.append(details);
+}
+function addApproval(article, pending) {
+ if(!pending) return;
+ const panel = make('section', 'context');
+ panel.append(make('h3', '', 'Approve action: ' + pending.tool));
+ panel.append(make('pre', '', JSON.stringify(pending.arguments, null, 2)));
+ const approve = make('button', 'plain-button', 'Approve and execute');
+ const decline = make('button', 'plain-button', 'Decline');
+ async function resolve(approved) {
+  if(state.busy) return;
+  approve.disabled = decline.disabled = true; setBusy(true);
+  try {
+   const data = await jsonResponse(await fetch('/api/approve', {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({conversation_id:state.conversationId,action_id:pending.id,approved})}));
+   const answer = addMessage('assistant', data.answer); addEvents(answer, data.events);
+   panel.append(make('p', '', approved ? 'Approval submitted. See actual result below.' : 'Action declined.'));
+  } catch(error) {
+   panel.append(make('p', '', error.message + ' Check the destination before requesting the action again.'));
+  } finally { setBusy(false); }
+ }
+ approve.addEventListener('click', () => resolve(true)); decline.addEventListener('click', () => resolve(false));
+ panel.append(approve, decline); article.append(panel);
+}
+async function jsonResponse(response) {
+ let data;
+ try { data = await response.json(); }
+ catch { throw new Error('The local server returned an unreadable response. Check the server terminal.'); }
+ if(!response.ok) throw new Error(data.error || 'The request could not be completed.');
+ return data;
+}
+async function loadStatus() {
+ const button = byId('refresh-status'); button.disabled = true;
+ try {
+  const data = await jsonResponse(await fetch('/api/status'));
+  const tools = Array.isArray(data.tools) ? data.tools : [];
+  byId('tool-count').textContent = tools.length ? tools.length + ' TOOLS' : '—';
+  byId('tools-list').textContent = tools.length ? tools.join('\n') : 'No tool inventory reported. Tools may be discovered when the agent connects.';
+  byId('model-label').textContent = data.model || 'Ollama';
+  byId('connection-status').textContent = data.connected ? 'MCP connected · ' + tools.length + ' tools available' : 'Local agent configured · MCP connects when you ask';
+  byId('status-light').classList.toggle('warning', !data.connected);
+  byId('status-warning').hidden = !data.error;
+  byId('status-warning').textContent = data.error || '';
+ } catch(error) {
+  byId('connection-status').textContent = 'Agent status unavailable';
+  byId('status-light').classList.add('warning');
+  byId('tools-list').textContent = 'Tool inventory unavailable.';
+  byId('status-warning').textContent = error.message;
+  byId('status-warning').hidden = false;
+ } finally { button.disabled = false; }
+}
+async function ask(event) {
+ if(event) event.preventDefault();
+ if(state.busy) return;
+ const text = question.value.trim();
+ if(!text) { question.focus(); return; }
+ byId('request-error').hidden = true;
+ byId('welcome').hidden = true;
+ addMessage('user', text);
+ question.value = '';
+ setBusy(true);
+ byId('busy').scrollIntoView({block:'nearest', behavior:'smooth'});
+ const controller = new AbortController();
+ const timer = setTimeout(() => controller.abort(), 900000);
+ try {
+  const data = await jsonResponse(await fetch('/api/ask', {
+   method:'POST', headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({question:text, conversation_id:state.conversationId}), signal:controller.signal
+  }));
+  if(data.conversation_id) state.conversationId = data.conversation_id;
+  if(typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('The agent returned an empty answer.');
+  const answer = addMessage('assistant', data.answer);
+  addEvents(answer, data.events);
+  addApproval(answer, data.pending_action);
+  if(data.model) byId('model-label').textContent = data.model;
+  answer.scrollIntoView({block:'start', behavior:'smooth'});
+ } catch(error) {
+  question.value = text;
+  byId('request-error').textContent = (error.name === 'AbortError' ? 'The browser stopped waiting for the agent.' : error.message) + ' Your question has been kept below. A tool action may already have completed; check its destination before sending the same action again. Requests are not retried automatically.';
+  byId('request-error').hidden = false;
+ } finally {
+  clearTimeout(timer); setBusy(false); question.focus({preventScroll:true});
+ }
+}
+async function clearConversation() {
+ if(state.busy) return;
+ setBusy(true); byId('busy').hidden = true;
+ byId('request-error').hidden = true;
+ try {
+  await jsonResponse(await fetch('/api/reset', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({conversation_id:state.conversationId})}));
+  state.conversationId = null;
+  byId('conversation').replaceChildren();
+  byId('welcome').hidden = false;
+  question.value = '';
+ } catch(error) {
+  byId('request-error').textContent = 'Could not clear the conversation: ' + error.message;
+  byId('request-error').hidden = false;
+ } finally { setBusy(false); question.focus(); }
+}
+byId('question-form').addEventListener('submit', ask);
+question.addEventListener('keydown', event => {
+ if(event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); ask(); }
+});
+document.querySelectorAll('.example').forEach(button => button.addEventListener('click', () => {
+ question.value = button.dataset.question; question.focus();
+}));
+byId('clear').addEventListener('click', clearConversation);
+byId('refresh-status').addEventListener('click', loadStatus);
+byId('library-toggle').addEventListener('click', () => {
+ const open = byId('library-content').classList.toggle('open');
+ byId('library-toggle').setAttribute('aria-expanded', String(open));
+ byId('library-toggle').textContent = open ? 'Hide tools' : 'View tools';
+});
+loadStatus();
+</script></body></html>

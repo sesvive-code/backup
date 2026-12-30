@@ -1,0 +1,16 @@
+.venv
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/*.tsbuildinfo
+**/.DS_Store
+secrets
+data/indexes
+frontend/dist
+.env*
+config/rag_config.json
+config/rag_config.production.json
+evals/results
+tests
+legacy

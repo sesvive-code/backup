@@ -1,0 +1,10 @@
+streamlit>=1.36,<2
+lxml>=5.2,<7
+pandas>=2.2,<4
+plotly>=5.22,<7
+networkx>=3.3,<4
+ollama>=0.4,<1
+openpyxl>=3.1,<4
+
+# Parser test runner (optional for running the dashboard)
+pytest>=8,<10

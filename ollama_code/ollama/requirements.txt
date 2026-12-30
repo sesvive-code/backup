@@ -1,0 +1,2 @@
+# Full workspace dependencies; API-only setup is requirements/web.txt.
+-r requirements/all.txt

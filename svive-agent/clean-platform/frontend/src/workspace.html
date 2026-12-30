@@ -1,0 +1,114 @@
+<div class="layout">
+  <aside>
+    <header><strong>Ratebook platform</strong><span>PolicyCenter</span></header>
+    <nav aria-label="Workspace">
+      @for (item of tabs; track item) {
+        <button [class.active]="tab() === item" (click)="selectTab(item)">{{ item }}</button>
+      }
+    </nav>
+    <section class="index">
+      <h2>Semantic index</h2>
+      @if (status(); as index) { <small>{{ index.model }}</small> }
+      @else { <p>Backend unavailable</p> }
+      @for (item of folders; track item.id) {
+        <div class="worker">
+          <strong>{{ item.label }}</strong>
+          <small>{{ fileCount(item.id) }} files · {{ chunkCount(item.id) }} chunks</small>
+          @if (job(item.id); as run) {
+            <small>{{ run.state }} · {{ run.completed }} processed</small>
+            @if (run.state === 'running' || run.state === 'queued') { <progress [attr.aria-label]="item.label"></progress> }
+            @if (run.failed.length) {
+              <details><summary>{{ run.failed.length }} failed files</summary>
+                <ul>@for (file of run.failed; track file) { <li>{{ file }}</li> }</ul>
+              </details>
+            }
+          }
+          <button [disabled]="busy() || !operator || job(item.id)?.state === 'running'" (click)="index(item.id)">Index {{ item.label }}</button>
+        </div>
+      }
+      <label>Operator token <input type="password" [(ngModel)]="operator" autocomplete="off"></label>
+    </section>
+  </aside>
+  <main>
+    <h1>{{ tab() }}</h1>
+    @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+    @if (busy()) { <progress aria-label="Working"></progress> }
+    @switch (tab()) {
+      @case ('Sources') {
+        <div class="grid">
+          <section class="card">
+            <label>Source folder
+              <select [ngModel]="folder" (ngModelChange)="folder = $event; loadSources()">
+                @for (item of folders; track item.id) { <option [value]="item.id">{{ item.label }}</option> }
+              </select>
+            </label>
+            <label>Filter files <input type="search" [(ngModel)]="filter"></label>
+            <small>{{ files().length }} source files · showing {{ visibleFiles.length }}</small>
+            <ul class="files">@for (file of visibleFiles; track file) {
+              <li>@if (folder === 'ratebooks') { <button (click)="inspect(file)">{{ file }}</button> }
+              @else { {{ file }} }</li>
+            } @empty { <li>No matching source files.</li> }</ul>
+          </section>
+          @if (inspection()) { <section class="card"><h2>Ratebook analysis</h2><pre>{{ inspection() }}</pre></section> }
+        </div>
+      }
+      @case ('Ask') {
+        @if (noIndex) { <p class="alert">No documents indexed. Run indexing first.</p> }
+        <section class="card">
+          <label>Mode <select [(ngModel)]="mode"><option value="STRICT">Strict (documents only)</option><option value="GENERAL">General knowledge</option></select></label>
+          @if (mode === 'GENERAL') { <p class="notice">Answers may not come from your documents.</p> }
+          <label>Scope <select [(ngModel)]="scope"><option value="">All</option>@for (item of folders; track item.id) { <option [value]="item.id">{{ item.label }}</option> }</select></label>
+          <label>Ratebook for graph traversal <input [(ngModel)]="ratebook" placeholder="Optional XML path"></label>
+          <label>Question <textarea [(ngModel)]="query" rows="4" maxlength="4000"></textarea></label>
+          <button class="primary" [disabled]="busy() || noIndex || !query.trim()" (click)="ask()">Ask</button>
+        </section>
+        @if (answer(); as response) {
+          <article class="card">
+            <strong class="badge" [attr.data-status]="response.status">{{ response.status.replaceAll('_', ' ') }}</strong>
+            <pre class="answer">{{ response.answer }}</pre>
+            @if (response.untraceable_values?.length) { <p class="alert">Untraceable values: {{ response.untraceable_values?.join(', ') }}</p> }
+            @for (source of response.sources; track source.id) {
+              <details><summary>{{ source.id }} · {{ source.path }} · {{ source.location }}</summary><pre>{{ source.body }}</pre></details>
+            }
+          </article>
+        }
+      }
+      @case ('Compare & validate') {
+        <section class="card">
+          <label>Baseline ratebook <input [(ngModel)]="before" placeholder="XML path relative to ratebooks"></label>
+          <label>Candidate ratebook <input [(ngModel)]="after" placeholder="XML path relative to ratebooks"></label>
+          <div class="actions">
+            <button class="primary" [disabled]="busy() || !before || !after" (click)="compare()">Compare editions</button>
+            <button [disabled]="busy() || !before || !after || !operator" (click)="stage()">Stage migration dry-run</button>
+          </div>
+        </section>
+        @if (report(); as result) {
+          <section class="card"><h2>{{ result.before }} → {{ result.after }}</h2>
+            <dl><dt>Added</dt><dd>{{ result.added.length }}</dd><dt>Removed</dt><dd>{{ result.removed.length }}</dd>
+              <dt>Changed</dt><dd>{{ result.changed.length }}</dd><dt>Affected</dt><dd>{{ result.affected.length }}</dd></dl>
+            <details open><summary>Affected entities</summary><pre>{{ result.affected.join('\n') || 'None' }}</pre></details>
+            <details><summary>Validation findings ({{ result.findings.length }})</summary>
+              @for (finding of result.findings; track $index) { <p>{{ finding.code }} · {{ finding.source }}</p> }
+            </details>
+          </section>
+        }
+      }
+      @case ('Migration review') {
+        <section class="card"><label>Reviewer token <input type="password" [(ngModel)]="reviewer" autocomplete="off"></label></section>
+        @for (plan of plans(); track plan.id) {
+          <article class="card"><h2>{{ plan.artifact.comparison.before }} → {{ plan.artifact.comparison.after }}</h2>
+            <p>{{ plan.state }} · Prepared by {{ plan.author }} @if (plan.reviewer) { · Reviewed by {{ plan.reviewer }} }</p>
+            <details><summary>Artifact details</summary>
+              <p>{{ plan.artifact.comparison.affected.length }} affected entities</p>
+              <pre>{{ plan.digest }}</pre>
+            </details>
+            <div class="actions">@if (plan.state === 'pending') {
+              <button [disabled]="busy() || !reviewer" (click)="review(plan,'approved')">Approve</button>
+              <button [disabled]="busy() || !reviewer" (click)="review(plan,'rejected')">Reject</button>
+            } @else if (plan.state === 'approved') { <button (click)="export(plan)">Export approved dry-run</button> }</div>
+          </article>
+        } @empty { <p>No staged migration plans.</p> }
+      }
+    }
+  </main>
+</div>

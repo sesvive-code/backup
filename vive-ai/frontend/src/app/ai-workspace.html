@@ -1,0 +1,99 @@
+<main class="ai-workspace">
+  <div class="heading"><h1>AI Workspace</h1></div>
+  <div class="chat-layout">
+    <section class="panel conversation-list" aria-label="Conversations">
+      <button class="new-chat" type="button" (click)="switchTo(null)">New conversation</button>
+      <h2>Conversations</h2>
+      @for (conversation of history(); track conversation.id) {
+        <button class="conversation" type="button" [class.active]="active()?.id === conversation.id"
+          (click)="switchTo(conversation)">{{conversation.title}}</button>
+      } @empty { <p class="muted">Your conversations appear here as you ask questions.</p> }
+    </section>
+    <section class="panel chat" aria-label="Rating assistant">
+      @if (!active()) {
+        <div class="welcome">
+          <span class="assistant-mark" aria-hidden="true">✦</span>
+          <h2>What would you like to understand about your rating system?</h2>
+          <p class="muted">Ask about Guidewire ratebooks, rating logic, Gosu code, or rating documentation.</p>
+        </div>
+        <div class="suggestions">
+          @for (task of suggestions; track task[0]) {
+            <button type="button" (click)="question = task[1]">{{task[0]}}</button>
+          }
+        </div>
+      }
+      @for (turn of active()?.turns ?? []; track $index) {
+        <article class="turn">
+          <p class="question">{{turn.question}}</p>
+          @if (turn.context) { <p class="turn-context">{{turn.context}}</p> }
+          @if (turn.error) { <p class="error" role="alert">{{turn.error}}</p> }
+          @if (turn.result; as result) {
+            <div class="answer-card">
+              <h3>Sesvive answer</h3>
+              <p class="answer">{{result.answer}}</p>
+              @if (result.dependency_paths?.length) {
+                <h4>Dependencies</h4>
+                <sesvive-answer-graph [relationships]="result.dependency_paths ?? []" [sources]="result.source_citations" />
+              }
+              @for (finding of result.findings || []; track $index) {
+                @if (finding.factors) {
+                  <div class="table-scroll"><table><caption>Exported rate factors</caption>
+                    <thead><tr><th scope="col">Factor</th><th scope="col">Value</th></tr></thead>
+                    <tbody>@for (factor of finding.factors | keyvalue; track factor.key) {
+                      <tr><td>{{factor.key}}</td><td>{{factor.value}}</td></tr>
+                    }</tbody>
+                  </table></div>
+                }
+                @if (finding.validation?.checks?.length) {
+                  <h4>Validation checks</h4>
+                  <ul>@for (check of finding.validation?.checks ?? []; track $index) { <li>{{check}}</li> }</ul>
+                  @if (finding.validation?.findings?.length) {
+                    <h4>Findings</h4>
+                    <ul>@for (issue of finding.validation?.findings ?? []; track $index) { <li><strong>{{issue.severity}}</strong> · {{issue.issue}}</li> }</ul>
+                  }
+                }
+                @if (finding.changes?.length) {
+                  <div class="table-scroll"><table><caption>Changes</caption>
+                    <thead><tr><th scope="col">Type</th><th scope="col">Code</th><th scope="col">Change</th></tr></thead>
+                    <tbody>@for (item of finding.changes; track $index) {
+                      <tr><td>{{item.kind}}</td><td>{{item.code}}</td><td>{{item.change}}</td></tr>
+                    }</tbody>
+                  </table></div>
+                }
+              }
+              @if (result.source_citations?.length) {
+                <h4>Sources</h4>
+                @for (source of result.source_citations; track $index) {
+                  <details class="citation"><summary>{{source.path}} @if (source.location?.page) { · Page {{source.location?.page}} } @if (source.location?.line) { · Line {{source.location?.line}} }</summary>
+                    <pre>{{source.excerpt}}</pre>
+                  </details>
+                }
+              }
+              <div class="answer-actions">
+                <button type="button" (click)="question = 'Which sources support the findings about: ' + turn.question">Review the evidence</button>
+                <button type="button" (click)="exportTurn(turn)">Export result</button>
+              </div>
+            </div>
+          }
+        </article>
+      }
+      @if (progress()) { <p class="progress" role="status">{{progress()}}</p> }
+      @if (!api.connected()) { <p class="notice">Connect to the workspace API to ask a question.</p> }
+      <form class="composer" (ngSubmit)="submit()">
+        <label for="rating-context">Ratebook context</label>
+        <select id="rating-context" name="context" [(ngModel)]="bookId" [disabled]="!api.connected() || !!progress()">
+          <option [ngValue]="null">All indexed sources</option>
+          @for (book of books(); track book.id) {
+            <option [ngValue]="book.id">{{book.name || book.code}} · Edition {{book.data?.['BookEdition'] || '—'}}</option>
+          }
+        </select>
+        <label for="question">Your question</label>
+        <textarea id="question" name="question" rows="3" maxlength="2000" [(ngModel)]="question" placeholder="Ask about your rating system"></textarea>
+        <div class="composer-actions">
+          <a routerLink="/ratebooks">Browse ratebooks</a>
+          <button type="submit" [disabled]="!api.connected() || !question.trim() || !!progress()">Ask AI</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,6 @@
+# Existing MCP agent and delegated Gmail/Teams capabilities.
+-r gmail.txt
+-r teams.txt
+langgraph==1.2.20
+mcp>=1.30,<2
+sqlglot>=27,<30

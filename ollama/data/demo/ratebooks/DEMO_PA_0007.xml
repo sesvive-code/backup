@@ -1,0 +1,878 @@
+<?xml version='1.0' encoding='utf-8'?>
+<import xmlns="http://guidewire.com/pc/exim/import" version="synthetic-demo-v1">
+  <!--SYNTHETIC TEST DATA. Not a filed ratebook or a vendor-certified import.-->
+  <RateBook public-id="demo_pa_0007">
+    <BookCode>demo_pa_0007</BookCode>
+    <BookName>DEMO · Ohio Personal Auto 07</BookName>
+    <BookDesc>Synthetic dashboard sample; do not use for insurance decisions.</BookDesc>
+    <BookEdition>3</BookEdition>
+    <Status>Stage</Status>
+    <EffectiveDate>2026-08-01</EffectiveDate>
+    <BookJurisdiction>Ohio</BookJurisdiction>
+    <PolicyLine>PersonalAutoLine</PolicyLine>
+    <DemoData>true</DemoData>
+    <RateTables>
+      <RateTable public-id="demo_pa_0007:table:1">
+        <Definition public-id="demo_pa_0007:definition:1" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:2">
+        <Definition public-id="demo_pa_0007:definition:2" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:3">
+        <Definition public-id="demo_pa_0007:definition:3" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:4">
+        <Definition public-id="demo_pa_0007:definition:4" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:5">
+        <Definition public-id="demo_pa_0007:definition:5" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:6">
+        <Definition public-id="demo_pa_0007:definition:6" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:7">
+        <Definition public-id="demo_pa_0007:definition:7" />
+      </RateTable>
+      <RateTable public-id="demo_pa_0007:table:8">
+        <Definition public-id="demo_pa_0007:definition:8" />
+      </RateTable>
+    </RateTables>
+    <RateBookCalcRoutines />
+  </RateBook>
+  <RateTableDefinition public-id="demo_pa_0007:definition:1">
+    <TableCode>BaseRate</TableCode>
+    <TableName>Base rate</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>BaseRate</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>CoverageName</Name>
+        <MatchOpDefinition public-id="ExactMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>CoverageName</ColumnName>
+            <ColumnType>String</ColumnType>
+            <PhysicalColumnName>str1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:1:row:1">
+    <RateTable public-id="demo_pa_0007:table:1" />
+    <str1>Collision</str1>
+    <dec1>300.8600</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:1:row:2">
+    <RateTable public-id="demo_pa_0007:table:1" />
+    <str1>Comprehensive</str1>
+    <dec1>170.5200</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:1:row:3">
+    <RateTable public-id="demo_pa_0007:table:1" />
+    <str1>Liability</str1>
+    <dec1>402.7800</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:1:row:4">
+    <RateTable public-id="demo_pa_0007:table:1" />
+    <str1>MedicalPayments</str1>
+    <dec1>84.2800</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:2">
+    <TableCode>DriverAgeFactor</TableCode>
+    <TableName>Driver age factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>DriverAge</Name>
+        <MatchOpDefinition public-id="RangeMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>DriverAgeMin</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+          <RateTableColumn>
+            <ColumnName>DriverAgeMax</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int2</PhysicalColumnName>
+            <SortOrder>2</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:1">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>18</int1>
+    <int2>22</int2>
+    <dec1>1.8700</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:2">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>23</int1>
+    <int2>27</int2>
+    <dec1>1.7867</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:3">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>28</int1>
+    <int2>32</int2>
+    <dec1>1.7033</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:4">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>33</int1>
+    <int2>37</int2>
+    <dec1>1.6200</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:5">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>38</int1>
+    <int2>42</int2>
+    <dec1>1.5367</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:6">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>43</int1>
+    <int2>47</int2>
+    <dec1>1.4533</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:2:row:7">
+    <RateTable public-id="demo_pa_0007:table:2" />
+    <int1>48</int1>
+    <int2>52</int2>
+    <dec1>1.3700</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:3">
+    <TableCode>VehicleAgeFactor</TableCode>
+    <TableName>Vehicle age factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>VehicleAge</Name>
+        <MatchOpDefinition public-id="RangeMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>VehicleAgeMin</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+          <RateTableColumn>
+            <ColumnName>VehicleAgeMax</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int2</PhysicalColumnName>
+            <SortOrder>2</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:1">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>0</int1>
+    <int2>2</int2>
+    <dec1>1.1850</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:2">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>3</int1>
+    <int2>5</int2>
+    <dec1>1.1350</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:3">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>6</int1>
+    <int2>8</int2>
+    <dec1>1.0850</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:4">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>9</int1>
+    <int2>11</int2>
+    <dec1>1.0350</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:5">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>12</int1>
+    <int2>14</int2>
+    <dec1>0.9850</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:6">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>15</int1>
+    <int2>17</int2>
+    <dec1>0.9350</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:3:row:7">
+    <RateTable public-id="demo_pa_0007:table:3" />
+    <int1>18</int1>
+    <int2>20</int2>
+    <dec1>0.8850</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:4">
+    <TableCode>DeductibleFactor</TableCode>
+    <TableName>Deductible factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>Deductible</Name>
+        <MatchOpDefinition public-id="ExactMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>Deductible</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:4:row:1">
+    <RateTable public-id="demo_pa_0007:table:4" />
+    <int1>100</int1>
+    <dec1>1.2280</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:4:row:2">
+    <RateTable public-id="demo_pa_0007:table:4" />
+    <int1>250</int1>
+    <dec1>1.1030</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:4:row:3">
+    <RateTable public-id="demo_pa_0007:table:4" />
+    <int1>500</int1>
+    <dec1>0.9780</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:4:row:4">
+    <RateTable public-id="demo_pa_0007:table:4" />
+    <int1>1000</int1>
+    <dec1>0.8530</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:4:row:5">
+    <RateTable public-id="demo_pa_0007:table:4" />
+    <int1>2000</int1>
+    <dec1>0.7280</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:5">
+    <TableCode>TerritoryFactor</TableCode>
+    <TableName>Territory factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>Territory</Name>
+        <MatchOpDefinition public-id="ExactMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>Territory</ColumnName>
+            <ColumnType>String</ColumnType>
+            <PhysicalColumnName>str1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:1">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T01</str1>
+    <dec1>0.8967</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:2">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T02</str1>
+    <dec1>0.9633</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:3">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T03</str1>
+    <dec1>1.0300</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:4">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T04</str1>
+    <dec1>1.0967</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:5">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T05</str1>
+    <dec1>1.1633</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:6">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T06</str1>
+    <dec1>1.2300</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:7">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T07</str1>
+    <dec1>1.2967</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:8">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T08</str1>
+    <dec1>1.3633</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:9">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T09</str1>
+    <dec1>1.4300</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:5:row:10">
+    <RateTable public-id="demo_pa_0007:table:5" />
+    <str1>T10</str1>
+    <dec1>1.4967</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:6">
+    <TableCode>SafeDriverDiscount</TableCode>
+    <TableName>Safe driver discount</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>Eligible</Name>
+        <MatchOpDefinition public-id="ExactMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>Eligible</ColumnName>
+            <ColumnType>Boolean</ColumnType>
+            <PhysicalColumnName>bit1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:6:row:1">
+    <RateTable public-id="demo_pa_0007:table:6" />
+    <bit1>true</bit1>
+    <dec1>0.8300</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:6:row:2">
+    <RateTable public-id="demo_pa_0007:table:6" />
+    <bit1>false</bit1>
+    <dec1>1.0000</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:7">
+    <TableCode>MileageFactor</TableCode>
+    <TableName>Annual mileage factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>AnnualMileage</Name>
+        <MatchOpDefinition public-id="RangeMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>AnnualMileageMin</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+          <RateTableColumn>
+            <ColumnName>AnnualMileageMax</ColumnName>
+            <ColumnType>Integer</ColumnType>
+            <PhysicalColumnName>int2</PhysicalColumnName>
+            <SortOrder>2</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:1">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>0</int1>
+    <int2>4999</int2>
+    <dec1>0.8000</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:2">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>5000</int1>
+    <int2>9999</int2>
+    <dec1>0.9250</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:3">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>10000</int1>
+    <int2>14999</int2>
+    <dec1>1.0500</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:4">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>15000</int1>
+    <int2>19999</int2>
+    <dec1>1.1750</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:5">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>20000</int1>
+    <int2>24999</int2>
+    <dec1>1.3000</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:7:row:6">
+    <RateTable public-id="demo_pa_0007:table:7" />
+    <int1>25000</int1>
+    <int2>29999</int2>
+    <dec1>1.4250</dec1>
+  </GenericRateFactorRow>
+  <RateTableDefinition public-id="demo_pa_0007:definition:8">
+    <TableCode>PaymentPlanFactor</TableCode>
+    <TableName>Payment plan factor</TableName>
+    <Factors>
+      <RateTableColumn>
+        <ColumnName>Factor</ColumnName>
+        <ColumnType>Decimal</ColumnType>
+        <PhysicalColumnName>dec1</PhysicalColumnName>
+        <SortOrder>1</SortOrder>
+      </RateTableColumn>
+    </Factors>
+    <MatchOps>
+      <RateTableMatchOp>
+        <Name>PaymentPlan</Name>
+        <MatchOpDefinition public-id="ExactMatchOp" />
+        <Params>
+          <RateTableColumn>
+            <ColumnName>PaymentPlan</ColumnName>
+            <ColumnType>String</ColumnType>
+            <PhysicalColumnName>str1</PhysicalColumnName>
+            <SortOrder>1</SortOrder>
+          </RateTableColumn>
+        </Params>
+      </RateTableMatchOp>
+    </MatchOps>
+  </RateTableDefinition>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:8:row:1">
+    <RateTable public-id="demo_pa_0007:table:8" />
+    <str1>Annual</str1>
+    <dec1>0.9500</dec1>
+  </GenericRateFactorRow>
+  <GenericRateFactorRow public-id="demo_pa_0007:table:8:row:2">
+    <RateTable public-id="demo_pa_0007:table:8" />
+    <str1>Monthly</str1>
+    <dec1>1.0370</dec1>
+  </GenericRateFactorRow>
+  <CalcRoutineDefinition public-id="demo_pa_0007:routine:1">
+    <Code>Collision_DEMO_RR</Code>
+    <Name>Collision synthetic rating routine</Name>
+    <Steps>
+      <CalcStepDefinition>
+        <SortOrder>1</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Base</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>BaseRate</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>CoverageName</Parameter>
+                <OperandType>constant</OperandType>
+                <ConstantValue>Collision</ConstantValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>2</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Driver</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>DriverAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>DriverAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>DriverAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>3</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Vehicle</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>VehicleAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>VehicleAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>VehicleAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>4</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Territory</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>TerritoryFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>Territory</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>Territory</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>5</SortOrder>
+        <StepType>assignment</StepType>
+        <InScopeParam>costdata</InScopeParam>
+        <InScopeValue>AdjustedRate</InScopeValue>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Base</VariableName>
+            <VariableFieldName>BaseRate</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>2</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Driver</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>3</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Vehicle</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>4</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Territory</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+    </Steps>
+  </CalcRoutineDefinition>
+  <CalcRoutineDefinition public-id="demo_pa_0007:routine:2">
+    <Code>Comprehensive_DEMO_RR</Code>
+    <Name>Comprehensive synthetic rating routine</Name>
+    <Steps>
+      <CalcStepDefinition>
+        <SortOrder>1</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Base</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>BaseRate</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>CoverageName</Parameter>
+                <OperandType>constant</OperandType>
+                <ConstantValue>Comprehensive</ConstantValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>2</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Driver</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>DriverAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>DriverAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>DriverAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>3</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Vehicle</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>VehicleAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>VehicleAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>VehicleAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>4</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Territory</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>TerritoryFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>Territory</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>Territory</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>5</SortOrder>
+        <StepType>assignment</StepType>
+        <InScopeParam>costdata</InScopeParam>
+        <InScopeValue>AdjustedRate</InScopeValue>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Base</VariableName>
+            <VariableFieldName>BaseRate</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>2</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Driver</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>3</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Vehicle</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>4</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Territory</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+    </Steps>
+  </CalcRoutineDefinition>
+  <CalcRoutineDefinition public-id="demo_pa_0007:routine:3">
+    <Code>Liability_DEMO_RR</Code>
+    <Name>Liability synthetic rating routine</Name>
+    <Steps>
+      <CalcStepDefinition>
+        <SortOrder>1</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Base</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>BaseRate</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>CoverageName</Parameter>
+                <OperandType>constant</OperandType>
+                <ConstantValue>Liability</ConstantValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>2</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Driver</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>DriverAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>DriverAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>DriverAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>3</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Vehicle</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>VehicleAgeFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>VehicleAge</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>VehicleAge</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>4</SortOrder>
+        <StepType>assignment</StepType>
+        <StoreLocation>Territory</StoreLocation>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>ratetable</OperandType>
+            <TableCode>TerritoryFactor</TableCode>
+            <ArgumentSources>
+              <CalcStepDefinitionArgument>
+                <Parameter>Territory</Parameter>
+                <OperandType>inscope</OperandType>
+                <InScopeParam>risk</InScopeParam>
+                <InScopeValue>Territory</InScopeValue>
+              </CalcStepDefinitionArgument>
+            </ArgumentSources>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+      <CalcStepDefinition>
+        <SortOrder>5</SortOrder>
+        <StepType>assignment</StepType>
+        <InScopeParam>costdata</InScopeParam>
+        <InScopeValue>AdjustedRate</InScopeValue>
+        <Operands>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>1</OperandOrder>
+            <OperatorType>store</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Base</VariableName>
+            <VariableFieldName>BaseRate</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>2</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Driver</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>3</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Vehicle</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+          <CalcStepDefinitionOperand>
+            <OperandOrder>4</OperandOrder>
+            <OperatorType>multiplication</OperatorType>
+            <OperandType>localvar</OperandType>
+            <VariableName>Territory</VariableName>
+            <VariableFieldName>Factor</VariableFieldName>
+          </CalcStepDefinitionOperand>
+        </Operands>
+      </CalcStepDefinition>
+    </Steps>
+  </CalcRoutineDefinition>
+</import>

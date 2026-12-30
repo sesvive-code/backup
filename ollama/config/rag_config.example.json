@@ -1,0 +1,28 @@
+{
+  "backend": "local",
+  "directory": "../data/indexes/hybrid_index/v2",
+  "embedding_model": "nomic-embed-text",
+  "collection": "hybrid_v2",
+  "projects": {
+    "rating_code": "../data/rating",
+    "rating_docs": "../data/rating_docs",
+    "ratebooks": "../data/ratebooks",
+    "general": "../data/knowledge"
+  },
+  "top_k": 6,
+  "candidates": 24,
+  "max_chunk_tokens": 350,
+  "embedding_batch_size": 32,
+  "embedding_num_ctx": 1024,
+  "chroma_add_batch_size": 1000,
+  "hnsw_batch_size": 1000,
+  "hnsw_sync_threshold": 10000,
+  "index_workers": 4,
+  "embedding_timeout": 30,
+  "max_context_chars": 14000,
+  "max_vector_distance": 0.5,
+  "min_bm25": 0.3,
+  "reranker_path": "",
+  "auto_refresh": false,
+  "refresh_seconds": 30
+}

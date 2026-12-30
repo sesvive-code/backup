@@ -1,0 +1,28 @@
+{
+  "backend": "postgres",
+  "postgres_schema": "rag_rating_v1",
+  "embedding_model": "nomic-embed-text",
+  "embedding_revision": "",
+  "embedding_dimensions": 768,
+  "collection": "rating_v1",
+  "document_prefix": "search_document: ",
+  "query_prefix": "search_query: ",
+  "vector_search": "exact",
+  "hnsw_ef_search": 100,
+  "projects": {
+    "rating_code": "../data/rating",
+    "rating_docs": "../data/rating_docs",
+    "ratebooks": "../data/ratebooks",
+    "general": "../data/knowledge"
+  },
+  "top_k": 6,
+  "candidates": 24,
+  "max_chunk_tokens": 700,
+  "max_context_chars": 14000,
+  "embedding_batch_size": 16,
+  "embedding_timeout": 30,
+  "max_vector_distance": 0.5,
+  "min_bm25": 0.3,
+  "auto_refresh": false,
+  "cache_seconds": 60
+}
